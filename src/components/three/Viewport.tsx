@@ -1,7 +1,7 @@
 import { Component, Suspense, useEffect, useMemo, useRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
+import { Environment, Lightformer, OrbitControls } from "@react-three/drei";
 import { Vector3 } from "three";
 import { catalog, findComponent } from "../../data/catalog";
 import { PartEntity } from "./PartEntity";
@@ -15,7 +15,7 @@ type Props = {
   showLabels: boolean;
   onSelect: (id: string | null) => void;
 };
-const home = new Vector3(5.8, 3.2, 8.4);
+const home = new Vector3(-2.8, 2.5, 7.4);
 function Scene({
   explosion,
   selectedId,
@@ -69,8 +69,8 @@ function Scene({
           .multiplyScalar(distance),
       );
     } else {
-      desired.target.set(0, 0, 0);
-      desired.position.copy(home);
+      desired.target.set(0, factor.current * 0.3, 0);
+      desired.position.copy(home).multiplyScalar(1 + factor.current * 0.4);
     }
     camera.position.lerp(desired.position, alpha);
     controls.current.target.lerp(desired.target, alpha);
@@ -85,10 +85,48 @@ function Scene({
   }, -1);
   return (
     <>
-      <ambientLight intensity={0.8} />
-      <hemisphereLight args={["#e1fff0", "#28313a", 1.6]} />
-      <directionalLight position={[3, 6, 5]} intensity={3.0} />
-      <directionalLight position={[-4, 2, -3]} color="#9ab9da" intensity={2} />
+      <color attach="background" args={["#101c19"]} />
+      <fog attach="fog" args={["#101c19", 18, 35]} />
+      <ambientLight intensity={0.4} />
+      <hemisphereLight args={["#dce8e7", "#18221f", 0.65]} />
+      <directionalLight
+        castShadow
+        shadow-mapSize={[1024, 1024]}
+        shadow-camera-left={-6}
+        shadow-camera-right={6}
+        shadow-camera-top={6}
+        shadow-camera-bottom={-6}
+        shadow-normalBias={0.025}
+        position={[-3, 7, 5]}
+        intensity={3.6}
+        color="#fff2dc"
+      />
+      <directionalLight position={[-4, 2, 1]} color="#afc6da" intensity={2.4} />
+      <directionalLight position={[1, 3, -4]} color="#70bd98" intensity={1.3} />
+      <Environment resolution={128} frames={1} environmentIntensity={1.05}>
+        <Lightformer
+          form="rect"
+          intensity={3}
+          position={[0, 5, 3]}
+          rotation={[Math.PI / 2, 0, 0]}
+          scale={[8, 5, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={2}
+          position={[-5, 1, 2]}
+          rotation={[0, Math.PI / 2, 0]}
+          scale={[4, 7, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.4}
+          color="#b7d9ca"
+          position={[4, 2, -3]}
+          rotation={[0, -Math.PI / 2, 0]}
+          scale={[3, 6, 1]}
+        />
+      </Environment>
       {catalog.map((part) => (
         <PartEntity
           key={part.id}
@@ -105,8 +143,21 @@ function Scene({
           onSelect={onSelect}
         />
       ))}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, -2.46, 0]}
+        receiveShadow
+        raycast={() => null}
+      >
+        <planeGeometry args={[200, 200]} />
+        <meshStandardMaterial
+          color="#050a08"
+          roughness={0.95}
+          metalness={0.1}
+        />
+      </mesh>
       <gridHelper
-        args={[18, 36, "#354440", "#242e2d"]}
+        args={[18, 36, "#293833", "#1b2825"]}
         position={[0, -2.45, 0]}
       />
       <OrbitControls
@@ -152,10 +203,11 @@ export default function Viewport(props: Props) {
   return (
     <ViewportBoundary>
       <Canvas
+        shadows
         aria-label="Interactive 3D computer. Select parts using the component list or pointer."
         frameloop="demand"
         dpr={[1, 1.5]}
-        camera={{ position: [5.8, 3.2, 8.4], fov: 42, near: 0.05, far: 100 }}
+        camera={{ position: [-2.8, 2.5, 7.4], fov: 42, near: 0.05, far: 100 }}
         gl={{ antialias: true, alpha: true }}
         onPointerMissed={() => props.onSelect(null)}
         fallback={

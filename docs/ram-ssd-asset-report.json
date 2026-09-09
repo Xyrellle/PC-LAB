@@ -5,7 +5,7 @@
     "source": "scripts/generate-ram-ssd.mjs (original)",
     "externalAssetLicense": null,
     "bytes": 69888,
-    "sha256": "22d386d37e4446415d142d85154722280c04f03868d5efb5c2371bb1c1fcbb25",
+    "sha256": "48e731ab87a56dbdf3dd105d1571f29d343416e3170de0077edb3a37635016fc",
     "triangles": 1208,
     "vertices": 2400,
     "meshes": 5,

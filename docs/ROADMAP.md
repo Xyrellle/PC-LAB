@@ -1,16 +1,16 @@
 # Roadmap
 
-## NOW — completed Phase 3
+## NOW — completed full hardware visual pass
 
-- Original GPU, canonical shared RAM and SATA SSD GLBs: four entities, three unique assets.
-- Independent DIMM selection/poses with shared cached resources; generic loader and procedural fallback preserved.
-- Asset metrics, actual-loader tests, browser success/failure checks, local build and checkpoint.
+- All 13 logical parts use 10 original GLBs; RAM and fans share resources.
+- Detailed motherboard, cooler, PSU, chassis/cables, CPU, NVMe and fans; refined GPU display mount/materials and RAM finish; detailed SATA SSD retained.
+- Studio reflections, directional shadows and revised assembled/exploded spacing.
+- Selection, focus, labels, inspector and continuous transforms preserved; checks and local checkpoint completed.
 
-## NEXT — separate authorization
+## NEXT — separate visual goal
 
-- Original motherboard GLB using the proven units/pivot/bounds contract.
-- Measure that larger asset before considering compression or additional material optimization.
+Original local PCB silkscreen, subtle material-normal detail and baked occlusion; refine connector seating in close-ups. Measure the result before increasing texture resolution or adding postprocessing.
 
 ## LATER
 
-Chassis/cooling detail, cables, educational connections, replacement and build presets. Texture/compression support, cache eviction and dynamic framing only when requirements justify them. Remote services, compatibility, accounts and publication require separate authorization.
+Optional removable panels, cable-aware motion, further educational connections and part replacement. Mobile profiling, adaptive quality and compression only when measured cost warrants it. Remote repositories, services and publishing require separate authorization.

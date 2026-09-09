@@ -32,7 +32,7 @@ export default function ComponentList({
       </div>
       <div className="sidebar-note">
         <span className="status-dot" />
-        PROCEDURAL BUILD<span>Independent parts. One system.</span>
+        HARDWARE STUDY<span>Independent parts. One system.</span>
       </div>
     </aside>
   );

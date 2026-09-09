@@ -19,3 +19,7 @@ Following the official [R3F scaling performance guidance](https://r3f.docs.pmnd.
 The first original GLB is 185,604 bytes (181.25 KiB), with 4,656 triangles and seven opaque material meshes. It has no texture memory or decoder/network dependency. Geometry is merged by material and indexed before export. This is a practical initial budget, not a measured FPS guarantee. See `gpu-asset-report.json` and `ASSET_GUIDE.md`.
 
 The new `ModelAsset` loader explicitly disables Draco/Meshopt setup and keeps cloned cached resources under `dispose={null}`. The known-good procedural GPU remains its loading/error fallback. No rendering-loop or postprocessing change was made for this asset.
+
+## Full visual pass checkpoint
+
+All hardware: 67,828 visible-instance triangles and 65 main-pass material meshes; 10 unique GLBs total 2,439,576 bytes. The scene now uses one 1024 directional shadow map and a locally generated 128-resolution environment captured once. This intentionally supersedes the initial no-shadow lighting choice to improve depth. The shadow depth pass adds rendering work beyond the main-pass asset count. Demand rendering and capped DPR remain. Browser interaction smoke passed, but no timed FPS/mobile benchmark was performed. No compression or postprocessing added.

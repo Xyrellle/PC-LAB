@@ -23,13 +23,13 @@ globalThis.FileReader = class {
 const materials = {
   shroud: new THREE.MeshStandardMaterial({
     name: "Graphite housing",
-    color: "#39434a",
+    color: "#323c42",
     metalness: 0.55,
     roughness: 0.4,
   }),
   dark: new THREE.MeshStandardMaterial({
     name: "Fan polymer and sockets",
-    color: "#1d292d",
+    color: "#455157",
     metalness: 0.15,
     roughness: 0.55,
   }),
@@ -167,6 +167,18 @@ for (const x of [-0.052, 0.052]) {
     0,
   ]);
 }
+
+// Faceted face rails, small cooling apertures and contrasting fastener lands.
+for (const z of [-0.056, 0.056]) {
+  box([0.188, 0.0014, 0.004], [0, 0.023, z], "metal");
+  for (let j = 0; j < 13; j++)
+    box([0.006, 0.0015, 0.002], [-0.08 + j * 0.013, 0.024, z], "dark");
+}
+for (const x of [-0.1, 0, 0.1]) {
+  box([0.007, 0.0015, 0.067], [x, 0.023, 0], "metal");
+  for (const z of [-0.048, 0.048])
+    box([0.012, 0.002, 0.011], [x, 0.023, z], "shroud");
+}
 // Expansion bracket, port sockets, screws, PCIe contacts and power connector.
 box([0.003, 0.049, 0.131], [-0.11, 0, 0], "metal");
 for (const z of [-0.044, -0.014, 0.016]) {
@@ -197,7 +209,7 @@ root.userData = {
   units: "meters",
   author: "Codex for PC LAB",
   provenance: "Original local geometry; no external assets",
-  orientation: "+Y fan face; X long axis; +Z inspection edge",
+  orientation: "+Z fan face; X long axis; vertical display mount",
 };
 for (const [key, geometries] of buckets) {
   const merged = mergeGeometries(geometries);
@@ -208,6 +220,8 @@ for (const [key, geometries] of buckets) {
   merged.dispose();
   geometries.forEach((geometry) => geometry.dispose());
 }
+// Vertical display mount: bake +Y fan face into +Z, keep root identity.
+root.children.forEach((mesh) => mesh.geometry.rotateX(Math.PI / 2));
 // Bake exact bounding-center pivot into geometry; exported root stays identity.
 root.updateMatrixWorld(true);
 const center = new THREE.Box3()

@@ -1,6 +1,6 @@
 # PC LAB
 
-A local, client-side 3D desktop computer explorer. React 19, TypeScript, Vite 7, Three.js, React Three Fiber and Drei. Phase 3 loads original GPU, RAM and SATA SSD GLBs through the catalog: three unique assets across four entities. Nine components remain procedural; each imported component retains its procedural loading/error fallback. Specifications are illustrative.
+A local, client-side 3D desktop computer explorer. React 19, TypeScript, Vite 7, Three.js, React Three Fiber and Drei. The full visual pass loads ten original GLBs across all thirteen hardware entities, with detailed circuitry, cooling, mounting structures and cables. Each component retains its procedural loading/error fallback. Specifications are illustrative.
 
 ## Run
 
@@ -60,3 +60,7 @@ Run `pnpm asset:generate` (or `node scripts/generate-gpu.mjs` using an available
 ## Regenerate RAM and SSD
 
 Run `pnpm asset:generate:ram-ssd` or `node scripts/generate-ram-ssd.mjs`. The offline generator writes both original GLBs and `docs/ram-ssd-asset-report.json`. The two DIMM entries share one canonical RAM file.
+
+## Regenerate the detailed system
+
+Run `pnpm asset:generate:system` or `node scripts/generate-system.mjs` to rebuild the original motherboard, CPU, cooler, PSU, NVMe, shared case fan and chassis/cable GLBs. The generator uses `scripts/author-model.mjs`, makes no network requests and records `docs/system-asset-report.json`.

@@ -139,7 +139,7 @@ const ram = authorModel("PC_LAB_Original_DIMM", {
   casing: "#36464a",
   chips: "#162022",
   contacts: "#c7a05d",
-  trim: "#82c9a0",
+  trim: "#567e68",
 });
 ram.box([0.0016, 0.12, 0.027], [0, 0, 0], "board");
 for (const side of [-1, 1]) {

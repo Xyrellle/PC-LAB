@@ -14,7 +14,7 @@ function ImportedModel({ asset }: { asset: Asset }) {
       scale={asset.scale ?? 1}
       dispose={null}
     >
-      <Clone object={scene} dispose={null} />
+      <Clone object={scene} dispose={null} castShadow receiveShadow />
     </group>
   );
 }

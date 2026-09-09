@@ -1,0 +1,226 @@
+{
+  "motherboard": {
+    "file": "public/models/system/motherboard.glb",
+    "author": "Codex for PC LAB",
+    "source": "scripts/generate-system.mjs (original)",
+    "externalAssetLicense": null,
+    "bytes": 670944,
+    "sha256": "5df55525b696f0c42463dda405da84285b160ebed5ee5a6083f0cbadd0626874",
+    "triangles": 17328,
+    "vertices": 23334,
+    "meshes": 7,
+    "materials": 7,
+    "nodes": 8,
+    "textures": 0,
+    "animations": 0,
+    "boundsMeters": {
+      "min": [
+        -0.12296237051486969,
+        -0.1429000049829483,
+        -0.01549999974668026
+      ],
+      "max": [
+        0.12296237051486969,
+        0.1429000049829483,
+        0.01549999974668026
+      ],
+      "size": [
+        0.24592474102973938,
+        0.2858000099658966,
+        0.03099999949336052
+      ]
+    }
+  },
+  "cooler": {
+    "file": "public/models/system/tower-cooler.glb",
+    "author": "Codex for PC LAB",
+    "source": "scripts/generate-system.mjs (original)",
+    "externalAssetLicense": null,
+    "bytes": 195664,
+    "sha256": "e90f0638c4deb7f16f29c396e18f4b726411f73541a83dbc797cfdb62f9276a9",
+    "triangles": 5904,
+    "vertices": 6462,
+    "meshes": 5,
+    "materials": 5,
+    "nodes": 6,
+    "textures": 0,
+    "animations": 0,
+    "boundsMeters": {
+      "min": [
+        -0.045899998396635056,
+        -0.048513561487197876,
+        -0.037110500037670135
+      ],
+      "max": [
+        0.045899998396635056,
+        0.048513561487197876,
+        0.037110500037670135
+      ],
+      "size": [
+        0.09179999679327011,
+        0.09702712297439575,
+        0.07422100007534027
+      ]
+    }
+  },
+  "fan": {
+    "file": "public/models/system/case-fan.glb",
+    "author": "Codex for PC LAB",
+    "source": "scripts/generate-system.mjs (original)",
+    "externalAssetLicense": null,
+    "bytes": 112332,
+    "sha256": "dee94a2296a9fb7adb9d35a96bc5391229395b3a5b19369475357a81d78a9b25",
+    "triangles": 3076,
+    "vertices": 3738,
+    "meshes": 4,
+    "materials": 4,
+    "nodes": 5,
+    "textures": 0,
+    "animations": 0,
+    "boundsMeters": {
+      "min": [
+        -0.04687200114130974,
+        -0.04687200114130974,
+        -0.007207500282675028
+      ],
+      "max": [
+        0.04687200114130974,
+        0.04687200114130974,
+        0.007207500282675028
+      ],
+      "size": [
+        0.09374400228261948,
+        0.09374400228261948,
+        0.014415000565350056
+      ]
+    }
+  },
+  "cpu": {
+    "file": "public/models/system/processor.glb",
+    "author": "Codex for PC LAB",
+    "source": "scripts/generate-system.mjs (original)",
+    "externalAssetLicense": null,
+    "bytes": 23988,
+    "sha256": "1f6f9a3021cc31ec932312af3b6b8c10e2d2ee11b7119f87b39ec90361d4f843",
+    "triangles": 372,
+    "vertices": 736,
+    "meshes": 4,
+    "materials": 4,
+    "nodes": 5,
+    "textures": 0,
+    "animations": 0,
+    "boundsMeters": {
+      "min": [
+        -0.027900001034140587,
+        -0.027900001034140587,
+        -0.004625000059604645
+      ],
+      "max": [
+        0.027900001034140587,
+        0.027900001034140587,
+        0.004625000059604645
+      ],
+      "size": [
+        0.055800002068281174,
+        0.055800002068281174,
+        0.00925000011920929
+      ]
+    }
+  },
+  "nvme": {
+    "file": "public/models/system/nvme.glb",
+    "author": "Codex for PC LAB",
+    "source": "scripts/generate-system.mjs (original)",
+    "externalAssetLicense": null,
+    "bytes": 38756,
+    "sha256": "e6d6cbccc3c34cf83fea1794f93a187f8ca5cc6a4e1986225924b15c7cc6096c",
+    "triangles": 960,
+    "vertices": 1166,
+    "meshes": 5,
+    "materials": 5,
+    "nodes": 6,
+    "textures": 0,
+    "animations": 0,
+    "boundsMeters": {
+      "min": [
+        -0.03989999741315842,
+        -0.01140000019222498,
+        -0.0023499999660998583
+      ],
+      "max": [
+        0.03989999741315842,
+        0.01140000019222498,
+        0.0023499999660998583
+      ],
+      "size": [
+        0.07979999482631683,
+        0.02280000038444996,
+        0.004699999932199717
+      ]
+    }
+  },
+  "psu": {
+    "file": "public/models/system/power-supply.glb",
+    "author": "Codex for PC LAB",
+    "source": "scripts/generate-system.mjs (original)",
+    "externalAssetLicense": null,
+    "bytes": 269412,
+    "sha256": "28d449052df5fd17f912241e2e7e3bb5b9ed91f7ad7f1f37565bcab4367d127f",
+    "triangles": 8728,
+    "vertices": 8794,
+    "meshes": 6,
+    "materials": 6,
+    "nodes": 7,
+    "textures": 0,
+    "animations": 0,
+    "boundsMeters": {
+      "min": [
+        -0.08100000023841858,
+        -0.0450500026345253,
+        -0.08922499418258667
+      ],
+      "max": [
+        0.08100000023841858,
+        0.0450500026345253,
+        0.08922499418258667
+      ],
+      "size": [
+        0.16200000047683716,
+        0.0901000052690506,
+        0.17844998836517334
+      ]
+    }
+  },
+  "case": {
+    "file": "public/models/system/chassis.glb",
+    "author": "Codex for PC LAB",
+    "source": "scripts/generate-system.mjs (original)",
+    "externalAssetLicense": null,
+    "bytes": 819412,
+    "sha256": "8613b5f8f8dec04927e9d319be2086da49107426b0bf97e773d0fda6c9fc5162",
+    "triangles": 17256,
+    "vertices": 29612,
+    "meshes": 5,
+    "materials": 5,
+    "nodes": 6,
+    "textures": 0,
+    "animations": 0,
+    "boundsMeters": {
+      "min": [
+        -0.16699999570846558,
+        -0.22762499749660492,
+        -0.11544999480247498
+      ],
+      "max": [
+        0.16699999570846558,
+        0.22762499749660492,
+        0.11544999480247498
+      ],
+      "size": [
+        0.33399999141693115,
+        0.45524999499320984,
+        0.23089998960494995
+      ]
+    }
+  }
+}

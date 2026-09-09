@@ -2,15 +2,9 @@ import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { Box3, Mesh, Vector3 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { catalog, findComponent } from "./catalog";
+import { findComponent } from "./catalog";
 
-it("adds only RAM and SATA SSD while preserving independent identities and poses", () => {
-  expect(catalog.filter((p) => p.asset).map((p) => p.id)).toEqual([
-    "gpu",
-    "ram-a",
-    "ram-b",
-    "ssd",
-  ]);
+it("preserves independent RAM and SSD identities and poses", () => {
   const a = findComponent("ram-a")!,
     b = findComponent("ram-b")!,
     s = findComponent("ssd")!;
