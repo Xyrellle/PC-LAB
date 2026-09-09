@@ -1,32 +1,11 @@
-import { Component, Suspense, useMemo, useRef } from "react";
-import type { ReactNode } from "react";
+import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Clone, Edges, Html, useGLTF } from "@react-three/drei";
+import { Edges, Html } from "@react-three/drei";
 import { Euler, Group, Quaternion } from "three";
 import type { PCComponent } from "../../types/pc";
 import { applyInterpolatedTransform } from "../../lib/transforms";
 import ProceduralPart from "./ProceduralPart";
-
-function ImportedPart({ asset }: { asset: NonNullable<PCComponent["asset"]> }) {
-  const { scene } = useGLTF(asset.path);
-  return (
-    <group position={asset.offset ?? [0, 0, 0]} scale={asset.scale ?? 1}>
-      <Clone object={scene} />
-    </group>
-  );
-}
-class AssetBoundary extends Component<
-  { children: ReactNode; fallback: ReactNode },
-  { failed: boolean }
-> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
-  }
-}
+import ModelAsset from "./ModelAsset";
 export function PartEntity({
   part,
   factor,
@@ -66,11 +45,13 @@ export function PartEntity({
       }}
     >
       {part.asset ? (
-        <AssetBoundary key={part.asset.path} fallback={fallback}>
-          <Suspense fallback={fallback}>
-            <ImportedPart asset={part.asset} />
-          </Suspense>
-        </AssetBoundary>
+        <ModelAsset
+          asset={part.asset}
+          fallback={fallback}
+          showStatus={selected}
+          statusPosition={[0, -part.dimensions[1] / 2 - 0.18, 0]}
+          category={part.category}
+        />
       ) : (
         fallback
       )}

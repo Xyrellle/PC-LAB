@@ -1,0 +1,31 @@
+{
+  "file": "public/models/gpu/pc-lab-dual-fan.glb",
+  "author": "Codex for PC LAB",
+  "source": "scripts/generate-gpu.mjs (original)",
+  "externalAssetLicense": null,
+  "bytes": 185604,
+  "sha256": "7602f862d9951fc75ae789a81fbd295c63673f14577fb32a8528b7669089ce90",
+  "triangles": 4656,
+  "vertices": 6278,
+  "meshes": 7,
+  "materials": 7,
+  "textures": 0,
+  "animations": 0,
+  "boundsMeters": {
+    "min": [
+      -0.11092500388622284,
+      -0.02642500028014183,
+      -0.06549999862909317
+    ],
+    "max": [
+      0.11092500388622284,
+      0.02642500028014183,
+      0.06549999862909317
+    ],
+    "size": [
+      0.22185000777244568,
+      0.05285000056028366,
+      0.13099999725818634
+    ]
+  }
+}

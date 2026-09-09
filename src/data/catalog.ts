@@ -15,6 +15,8 @@ function part(
   color: string,
   description: string,
   specifications: Record<string, string>,
+  asset?: PCComponent["asset"],
+  focusDirection?: Vec3,
 ): PCComponent {
   return {
     id,
@@ -26,6 +28,8 @@ function part(
     dimensions,
     color,
     metadata: { description, specifications },
+    ...(asset ? { asset } : {}),
+    ...(focusDirection ? { focusDirection } : {}),
   };
 }
 export const catalog: PCComponent[] = [
@@ -88,7 +92,7 @@ export const catalog: PCComponent[] = [
     "gpu",
     [-0.05, -0.32, 0.05],
     [-0.35, -0.2, 2.7],
-    [2.12, 0.5, 1.3],
+    [2.23, 0.54, 1.32],
     "#52616a",
     "Renders images and accelerates parallel workloads. The card plugs into a PCIe slot and has its own cooling system.",
     {
@@ -96,6 +100,8 @@ export const catalog: PCComponent[] = [
       Cooling: "Dual fan",
       Power: "Auxiliary connector",
     },
+    { path: "/models/gpu/pc-lab-dual-fan.glb", scale: 10, offset: [0, 0, 0] },
+    [0.45, 0.9, 1],
   ),
   part(
     "ram-a",

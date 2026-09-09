@@ -6,6 +6,7 @@ export default ts.config(
   { ignores: ["dist", "node_modules"] },
   js.configs.recommended,
   ...ts.configs.recommended,
+  { files: ["scripts/**/*.mjs"], languageOptions: { globals: globals.node } },
   {
     files: ["**/*.{ts,tsx}"],
     languageOptions: { globals: globals.browser },

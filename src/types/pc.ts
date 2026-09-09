@@ -33,6 +33,8 @@ export interface PCComponent {
   exploded: Transform;
   dimensions: Vec3;
   color: string;
+  /** Optional scene-space inspection direction; normalized by the camera. */
+  focusDirection?: Vec3;
   metadata: {
     description: string;
     specifications: Record<string, string>;

@@ -62,14 +62,12 @@ function Scene({
         part.kind === "case"
           ? 8
           : Math.max(2.6, Math.max(...part.dimensions) * 2.1);
-      desired.position
-        .copy(desired.target)
-        .add(
-          desired.offset
-            .set(0.65, 0.35, 1)
-            .normalize()
-            .multiplyScalar(distance),
-        );
+      desired.position.copy(desired.target).add(
+        desired.offset
+          .set(...(part.focusDirection ?? [0.65, 0.35, 1]))
+          .normalize()
+          .multiplyScalar(distance),
+      );
     } else {
       desired.target.set(0, 0, 0);
       desired.position.copy(home);

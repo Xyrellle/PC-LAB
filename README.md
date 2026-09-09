@@ -1,6 +1,6 @@
 # PC LAB
 
-A local, client-side 3D desktop computer explorer. React 19, TypeScript, Vite 7, Three.js, React Three Fiber and Drei. All hardware is original procedural placeholder geometry; specifications are illustrative.
+A local, client-side 3D desktop computer explorer. React 19, TypeScript, Vite 7, Three.js, React Three Fiber and Drei. Phase 2 loads one original GPU GLB through the catalog; the other 12 components remain procedural, and the procedural GPU is retained as a loading/error fallback. Specifications are illustrative.
 
 ## Run
 
@@ -52,3 +52,7 @@ docs/                    durable state, roadmap, asset and performance contracts
 Read [PROJECT_STATE](docs/PROJECT_STATE.md) first when resuming, then inspect Git status/history and the actual source. Read [ASSET_GUIDE](docs/ASSET_GUIDE.md) before adding models and [PERFORMANCE](docs/PERFORMANCE.md) before increasing scene complexity.
 
 This checkpoint is local only. No remote repository, deployment, backend, compatibility validation, account system, or commercial models are included.
+
+## Regenerate the original GPU
+
+Run `pnpm asset:generate` (or `node scripts/generate-gpu.mjs` using an available Node runtime) to rebuild the original GLB and its statistics report. This uses the existing Three.js dependency and makes no network requests. The runtime does not execute this generator; it loads the exported file from `public/models/gpu/`.

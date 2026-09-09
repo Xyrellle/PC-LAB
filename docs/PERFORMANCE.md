@@ -13,3 +13,9 @@
 - Respect reduced motion. No external font, image, API, analytics, or asset request is needed by the default app.
 
 Following the official [R3F scaling performance guidance](https://r3f.docs.pmnd.rs/advanced/scaling-performance), invalidation schedules a frame; it does not synchronously render one. The frame loop must keep requesting frames while interpolation is active.
+
+## Phase 2 GPU measurement
+
+The first original GLB is 185,604 bytes (181.25 KiB), with 4,656 triangles and seven opaque material meshes. It has no texture memory or decoder/network dependency. Geometry is merged by material and indexed before export. This is a practical initial budget, not a measured FPS guarantee. See `gpu-asset-report.json` and `ASSET_GUIDE.md`.
+
+The new `ModelAsset` loader explicitly disables Draco/Meshopt setup and keeps cloned cached resources under `dispose={null}`. The known-good procedural GPU remains its loading/error fallback. No rendering-loop or postprocessing change was made for this asset.

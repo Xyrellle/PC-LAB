@@ -1,20 +1,19 @@
 # Roadmap
 
-## NOW — completed checkpoint
+## NOW — completed Phase 2 checkpoint
 
-- Local React/TypeScript/R3F foundation with 13 procedural hardware entities.
-- Transform-driven assembled/exploded view, synchronized selection, camera focus/reset.
-- Reference-aligned charcoal/emerald three-panel workspace, component icons, bounded labels, compact controls/specs, responsive stacking.
-- Passing type/lint/build and 9 deterministic tests; browser smoke; asset/performance/provenance documentation.
+- Preserved the approved local UI and transform-driven assembly.
+- Exactly one original GPU GLB integrated; other 12 parts remain procedural.
+- Reusable geometry-only loader, bounded selection/focus contract, procedural loading/error fallback.
+- Asset size/bounds/materials/provenance recorded; actual GLTFLoader and browser success/failure checks.
 
-## NEXT — requires a new approved goal
+## NEXT — a separate approved goal
 
-- Founder review of the runnable workspace; supplied reference preserved in `docs/design-reference.png`.
-- Replace one component with an original or licensed GLB and validate the asset contract and failure fallback.
-- Profile that representative model before adding a detailed asset set.
+- Small original asset batch: RAM and SSD first. They are simple enough to verify the same scale/pivot/bounds contract across multiple catalog entries before larger models.
+- Profile the combined batch and decide whether material reuse or compression is justified.
 
 ## LATER
 
-- Detailed models, cable routing, educational content, connections, part replacement and build presets.
-- Dynamic label collision management and generalized camera fitting if asset diversity requires them.
-- Compatibility, saved builds, accounts, remote services, publication and deployment only under separate Founder authorization.
+- Motherboard/chassis/cooling detail, cable routing, educational content, connections, part replacement and build presets.
+- Texture/compression support, cache eviction, general camera fitting or dynamic labels when real requirements justify them.
+- Compatibility, accounts, remote services, publication and deployment only with separate Founder authorization.

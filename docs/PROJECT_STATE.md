@@ -1,67 +1,53 @@
 # PC LAB project state
 
-## Objective and scope
+## Current checkpoint — Phase 2, September 9, 2026
 
-Complete the local React/R3F system-unit foundation and dark technical workspace refinement. This checkpoint satisfies the bootstrap and visual-refinement scope. The Founder supplied the visual reference during implementation; it is preserved at `docs/design-reference.png`. Its charcoal/emerald composition guided a focused final pass while retaining procedural geometry. No deployment, remote Git operations, backend, accounts, compatibility engine, or commercial asset downloads.
+Objective completed: integrate exactly one original GPU GLB through the existing local catalog and validate the reusable asset contract. Baseline was `3ad7b6e`. The approved UI, other 12 components, and assembled/exploded interpolation architecture are preserved. No backend, remote repository, upload, deployment, or mass asset replacement.
 
-## Current implementation — September 9, 2026
+## Implementation
 
-- React 19 + TypeScript + Vite 7 + Three.js + React Three Fiber + Drei; pnpm lockfile committed with source.
-- 13 original procedural entities: open chassis, motherboard, CPU, tower cooler, GPU, two RAM modules, PSU, SATA SSD, NVMe, three case fans.
-- A static typed catalog is the source of truth for IDs, metadata, dimensions, assembled/exploded transforms, optional asset path, and future preset shape.
-- Position/scale lerp and quaternion rotation slerp; a bounded 0–1 target drives damped per-frame ref state. No timelines or per-frame React state updates.
-- Orbit, zoom, pan, smooth selection focus, camera-input cancellation, reset overview, assemble, explode, keyboard-operable slider, percentage state.
-- Sidebar and mesh picking share one selected ID. Selection shows an edge outline, focused camera, catalog description/specs. Slider changes refocus the selected part.
-- Label toggle: only the selected part when selected; otherwise four labels at the exploded endpoint. Labels are intentionally bounded rather than collision-solved.
-- Reference-aligned charcoal/deep-green workspace, restrained emerald/lime accents, warm text, original lightweight component icons, primary viewport, right inspector with selected badge and compact spec rows, and inset bottom controls. Tighter overview camera and compact cube wordmark. No fake navigation destinations or compatibility results.
-- Three columns above 1050px. At narrower desktop/tablet widths the inspector stacks below; at 700px and below the viewport comes first and component list stacks beneath.
-- System fonts and procedural assets keep the default application free of external runtime requests. Demand rendering, capped DPR, separate asset Suspense/error fallback, reduced-motion handling.
+- `public/models/gpu/pc-lab-dual-fan.glb`: original unbranded dual-fan GPU, authored locally with `scripts/generate-gpu.mjs`; no downloaded geometry, texture, or logo. Public licensing is not assigned by this checkpoint.
+- Only the `gpu` catalog entry has an asset. Its assembled `[-0.05, -0.32, 0.05]` and exploded `[-0.35, -0.2, 2.7]` positions are unchanged.
+- Model coordinates use meters, identity root, and a baked bounding-center pivot. Catalog scale 10 converts meters to the existing 0.1-meter scene units. Conservative selection dimensions are `[2.23, 0.54, 1.32]`.
+- Optional catalog `focusDirection` is consumed by the generic camera. GPU uses `[0.45, 0.9, 1]` to reveal the fan face; other parts retain the baseline direction.
+- `ModelAsset.tsx` separates GLB loading from interaction. Drei useGLTF/Clone live under per-asset Suspense/error boundaries. Draco and Meshopt helpers are disabled; this contract uses ordinary self-contained GLB.
+- Shared cached geometry/materials are not mutated for highlight or disposed by individual clones (`dispose={null}`). The parent `PartEntity` still owns transform interpolation, direct picking, highlight, labels and stable selection ID.
+- Procedural GPU remains the pending/error fallback. When selected, pending/failure states show a compact loading/simplified-model label. Path changes reset the boundary; reloading retries a failed same-path request.
+- UI styling is unchanged. Existing sidebar, details, labels, orbit/zoom, focus, reset and explosion controls remain in use.
 
-## Key files and architecture
+## Asset measurement and provenance
 
-- `src/data/catalog.ts`: component domain records. `src/types/pc.ts`: extension points.
-- `src/lib/transforms.ts`: tested reusable transform math; `clampFactor.ts`: lightweight UI bounds.
-- `src/components/three/Viewport.tsx`: frame loop, camera, controls, lighting, renderer fallback.
-- `src/components/three/PartEntity.tsx`: transforms, selection, labels, optional GLB wrapper.
-- `src/components/three/ProceduralPart.tsx`: replaceable original geometry.
-- `src/app/App.tsx`, `styles.css`, and `src/components/ui/`: state and responsive workspace.
-- `docs/ASSET_GUIDE.md`, `PERFORMANCE.md`, `OPEN_SOURCE_ATTRIBUTION.md`: asset, performance, provenance rules.
+185,604 bytes (181.25 KiB); 4,656 triangles; 6,278 vertices; seven material meshes; eight nodes including root; zero textures, animation tracks, cameras, lights or extensions. Geometry is merged by material and indexed; unused UVs are removed. No compressed-decoder dependency.
+
+Exact checksum/bounds: `docs/gpu-asset-report.json`. Contract: `docs/ASSET_GUIDE.md`. Provenance/license status: `docs/OPEN_SOURCE_ATTRIBUTION.md`. First-pass optimization guidance: `docs/PERFORMANCE.md`.
 
 ## Validation actually performed
 
-Full checkpoint command: `./scripts/pc-lab.ps1 validate` (exit 0). After the screenshot-driven visual changes, typecheck and lint were rerun with no diagnostics, followed by the production build and targeted browser checks. Unchanged deterministic tests were not repeated after this cosmetic pass.
+- Typecheck: `node node_modules/typescript/bin/tsc --noEmit` — passed, no diagnostics.
+- Lint: `node node_modules/eslint/bin/eslint.js .` — passed, no diagnostics.
+- Tests: `node node_modules/vitest/vitest.mjs run` — 3 files, 12 tests passed. Includes three new asset tests: exactly one GPU asset and stable poses; self-contained GLB/budget; actual Three GLTFLoader parse and centered scaled bounds inside selection dimensions. Baseline catalog/interpolation tests were run once because shared loader/camera integration changed.
+- Production build: `node node_modules/vite/bin/vite.js build` — passed, 600 modules, 9.88 seconds, no warnings. HTML 0.62 kB, CSS 17.04 kB, app JS 205.72 kB, lazy viewport JS 993.62 kB; GLB copied separately at 185,604 bytes.
+- Browser: real GLB visible in assembled and exploded states; midpoint slider checked through keyboard input; sidebar selection/highlight/focus/info verified; direct click on the imported mesh selected GPU; reset cleared selection and restored overview.
+- Failure smoke: temporarily pointed the GPU catalog entry at a nonexistent GLB. Vite served HTML, which triggered the expected GLTF parse error. Boundary displayed the procedural GPU and `Simplified GPU model`; selection/highlight/info and explosion remained usable. Restored the real path, reloaded, and visually verified the original GPU again before building.
+- Loading uses Suspense with the same procedural fallback. No network-throttling benchmark or long-pending measurement was performed.
+- The old preview process stopped during an execution interruption. Its absence was verified; a new local Vite server was started. Earlier console fetch/WebSocket errors came from that stopped development server, not a retained asset failure.
+- No new responsive redesign or exhaustive device/performance audit. The existing preview remained usable at the desktop and narrow sizes encountered.
 
-- TypeScript: pass, no diagnostics.
-- ESLint: pass, no diagnostics.
-- Vitest: 2 test files, 9 tests passed (5 transform tests; 4 catalog tests).
-- Final production build: pass; 599 modules, 4.64 seconds, no warnings. Output: HTML 0.62 kB, CSS 17.04 kB, app JS 205.60 kB, lazy viewport JS 993.00 kB (gzip 0.38 / 4.37 / 65.53 / 271.08 kB respectively).
-- Local Vite route: HTTP 200 at `http://127.0.0.1:5173/`.
-- Browser smoke: rendered WebGL assembly; Assemble/Explode; keyboard slider Home and ArrowRight (0 to 1%); label toggle; GPU sidebar selection; direct PSU mesh click updated the sidebar and specs; orbit/zoom; reset/focus and visible edge highlight.
-- Browser layout inspection at 1440x900, 1366x768, and 980x820. Narrow layout stacked the inspector; measured no horizontal page overflow at 980px. Temporary browser viewport override restored.
-- Browser console check: no warnings/errors returned in the checked session.
-- Not a performance benchmark, exhaustive accessibility audit, full mobile test, or production-browser matrix.
+## Run and Git
 
-## Git and local run
+The local preview is `http://127.0.0.1:5173/`; the server was left running at handoff. If stopped, run `./scripts/pc-lab.ps1 dev` from the project root. That wrapper uses available pnpm or the Codex bundled runtime without global installation.
 
-New repository initialized on `main`. This state document is included in the initial coherent implementation checkpoint. No remotes configured, no push, no deployment. Generated `dist` and installed `node_modules` are ignored. No user Git identity was configured; the checkpoint is explicitly agent-authored using command-scoped `Codex <codex@local.invalid>`, without changing global or repository identity settings. Inspect `git status --short` and `git log -3 --oneline` before resuming.
+Other commands: `./scripts/pc-lab.ps1 validate`, `pnpm build`, `pnpm test`, `node scripts/generate-gpu.mjs` (or `pnpm asset:generate`). No secrets or `.env` required. One development-only dependency, `@types/node`, was added for typed binary file contract tests; no runtime dependency was added.
 
-Commands from the project root:
+Local `main` only, no remotes. Phase 2 is one coherent local checkpoint after `3ad7b6e`; inspect `git status --short` and `git log -3 --oneline` on resume. As in the baseline, the local checkpoint uses command-scoped agent identity `Codex <codex@local.invalid>` because no user Git identity was configured; no global/repository identity setting is changed.
 
-- `./scripts/pc-lab.ps1 dev` starts Vite using installed pnpm or the Codex bundled Node/pnpm fallback.
-- `./scripts/pc-lab.ps1 validate` runs type/lint/test/build sequentially and fails on an error.
-- Standard equivalents: `pnpm install`, `pnpm dev`, `pnpm validate`, `pnpm preview`, `pnpm format`.
-- The local preview server was left running for review at checkpoint handoff. Restart with the above command if that process is no longer alive.
-- The Codex filesystem sandbox blocked esbuild ancestor-directory resolution. Build/server validation succeeded with the approved unsandboxed local tool execution; no source workaround or machine-wide configuration was applied.
+## Remaining limitations
 
-## Known limitations and incomplete future work
+- The GPU is an original schematic model, not manufacturing-accurate commercial hardware. Other components remain placeholders. Natural assembled-view occlusion remains; exploded view provides the clearest inspection.
+- Compression, textures, skins/morph targets, transparent materials, LOD, cache eviction/retry UI and context-loss behavior are outside the first-asset validation.
+- No mobile GPU benchmark or exhaustive browser/accessibility audit. Existing bounded labels and catalog-tuned camera framing are unchanged.
+- Existing ESLint 9 deprecation warning during install remains a separate maintenance consideration; lint/build pass.
 
-- The reference's detailed branded hardware is not replicated: V1 deliberately uses original procedural placeholders. Search/accounts/gallery/compatibility and product imagery from the reference are omitted under the approved scope.
-- Schematic geometry is not physically exact. Some parts are naturally occluded in assembled view; select from the list or explode. HDD and cable kinds are supported by types but have no catalog geometry yet.
-- Real GLB replacement, compression decoders, failed-asset behavior, low-memory/context-loss behavior, and real mobile GPUs need validation when adding assets.
-- Labels do not dynamically solve overlaps at arbitrary camera angles. Selected-only labels keep inspection readable.
-- Camera framing is tuned to this catalog, not a general automatic fit for arbitrary future model dimensions.
-- ESLint 9.39.5 produced an upstream deprecation notice during install; lint passes. Dependency modernization belongs in a bounded maintenance update, not an untested major upgrade in this checkpoint.
+## Next highest-value goal
 
-## Exact next highest-value task
-
-Replace ONE procedural component with an original or explicitly licensed GLB and validate scale, origin, bounds, loading/failure, selection, focus, and both transform endpoints. Use the saved visual reference for further Founder-directed refinement. Do not begin a configurator, compatibility engine, backend, or remote publication automatically.
+With separate Founder authorization, add a small original RAM + SSD GLB batch using this same contract. Validate their units, pivots, bounds, selection and fallback, then profile the combined scene before proceeding to the motherboard/chassis or enabling compression. Do not start automatically.
