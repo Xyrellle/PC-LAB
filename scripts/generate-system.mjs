@@ -5,6 +5,9 @@ import { writeFile } from "node:fs/promises";
 import { authorModel } from "./author-model.mjs";
 const palette = {
   metal: "#859397",
+  fan: "#69757a",
+  rubber: "#19201f",
+  cable: "#202825",
   housing: "#303b40",
   dark: "#10191d",
   pcb: "#173c33",
@@ -15,7 +18,7 @@ const palette = {
 };
 const reports = {};
 const model = (name) => authorModel(`PC_LAB_${name}`, palette);
-function tube(m, points, radius, mat = "dark", segments = 24) {
+function tube(m, points, radius, mat = "cable", segments = 24) {
   m.add(
     new T.TubeGeometry(
       new T.CatmullRomCurve3(points.map((p) => new T.Vector3(...p))),
@@ -112,14 +115,14 @@ function fan(m, size, at = [0, 0, 0], rot = [0, 0, 0]) {
       curveSegments: 5,
     });
     g.rotateY(-0.1);
-    proxy.add(g, "metal", [0, 0, 0.018], [0, 0, (k * Math.PI * 2) / 9]);
+    proxy.add(g, "fan", [0, 0, 0.018], [0, 0, (k * Math.PI * 2) / 9]);
   }
   cylinder(proxy, 0.112, 0.06, [0, 0, 0.035], "dark", undefined, 24);
   cylinder(proxy, 0.073, 0.008, [0, 0, 0.07], "housing", undefined, 24);
   ring(proxy, 0.07, 0.003, [0, 0, 0.077], "metal");
   for (const x of [-0.415, 0.415])
     for (const y of [-0.415, 0.415]) {
-      proxy.box([0.125, 0.125, 0.13], [x, y, 0], "dark");
+      proxy.box([0.125, 0.125, 0.13], [x, y, 0], "rubber");
       screw(proxy, x, y, 0.075, 0.025);
     }
   for (let k = 0; k < 4; k++) {

@@ -1,0 +1,17 @@
+{
+  "baseline": {
+    "bytes": 2439576,
+    "visibleTriangles": 67828,
+    "visibleMeshes": 65
+  },
+  "bytes": 4096588,
+  "embeddedTextureBytes": 262468,
+  "uniqueMapBytes": 44973,
+  "uniqueMaps": 13,
+  "geometryChanged": false,
+  "materialCountChanged": true,
+  "source": "Original generated PNG maps and PBR values; no external assets",
+  "visibleMeshes": 75,
+  "visibleTriangles": 67828,
+  "estimatedDecodedTextureBytesWithMipmaps": 9437184
+}

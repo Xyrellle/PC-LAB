@@ -1,49 +1,33 @@
 # PC LAB project state
 
-## Current checkpoint — full 3D visual fidelity pass, September 9, 2026
+## Current checkpoint — material and surface realism, September 10, 2026
 
-Completed a coherent hardware visual pass from ef9bf05. All 13 existing logical components now use detailed original GLBs (10 unique files). PC LAB branding, charcoal/deep-green UI, emerald accents, inspector, selection synchronization and continuous transform engine remain. Local only: no remote, push, deployment or publication.
+Completed from 6180003. All 13 component entities retain their geometry, catalog poses, selection/focus, labels, inspector, continuous explosion, GLB contract and procedural fallback. Local only; no remote, push, deployment or publication.
 
-## Visible upgrades
+## Surface upgrades
 
-- Motherboard: shaped PCB, 324 socket contacts, retention arm, VRM fins/chokes, capacitor bank, small packages/solder, traces, PCIe and DIMM sockets, battery, chipset sink, rear I/O, power and SATA headers.
-- GPU: existing original dual-fan geometry refined with contrasting faceted rails, cooling apertures and fastener lands. Fan face is baked to +Z for a vertical display mount with chassis support shelf and riser. Root remains identity; catalog bounds and focus direction updated.
-- Cooler: 32 aluminum fins, six copper heatpipes, swept-blade axial fan, hub, screws and retaining clips.
-- PSU: vented housing, top fan, concentric grille, modular sockets and corner fasteners.
-- Chassis: formed rails, perforated routing tray, grille bars, mounting standoffs, feet, GPU brackets, sleeved power runs, riser and cable combs.
-- Three case fans share one original nine-blade GLB with open circular housing and screw mounts; their logical IDs remain separate.
-- CPU: shaped spreader, substrate and contact detail. NVMe: keyed gold contacts, flash/controller packages, solder details and screw mount.
-- RAM: retained original heatsink/chip/contact geometry, quieter satin-green material. SATA SSD: retained original detailed GLB. Both benefit from improved lighting and composition.
-- Local studio environment generated from Lightformer panels (128 resolution, one capture), neutral key/fill plus green rim light, one 1024 shadow map, ground plane and distance fog. No external HDRI or texture downloads.
+Motherboard: original 512px PCB trace/silkscreen map, socket and slot identifiers, resistor references, mounting rings and authored contact-shadow mask. Socket metal, gold contacts, chips, VRM fins and board now have distinct PBR responses. The contact shadows are hand-authored masks aligned to component locations, not ray-traced baked AO.
 
-## Composition and interaction
+GPU: graphite shroud markings/seams, dark polymer fans, brushed aluminum and gold contacts. RAM: spreader markings, distinct green PCB and contacts. SATA SSD: original casing label/borders with separate connector plastic. NVMe: PCB/label artwork with distinct chips and contacts; the label is partly occluded by existing packages. PSU: modular power markings, painted housing, grille metal, polymer fan and rubber mounts. Cooler and all case fans: polymer blades separated from aluminum fins/fasteners, copper pipes and rubber pads. Chassis/cables: paint grain, brushed structural metal and low-gloss cable finish.
 
-Default camera now views from the open left/front quarter. The GPU fans are readable face-on; motherboard, RAM, cooler, PSU and storage remain distinct. Fan placement clears the GPU volume; motherboard placement aligns its socket/slots with CPU/RAM. In exploded view the camera eases outward and raises its target, the rear fan clears the motherboard, NVMe clears SATA SSD, and PSU stays above the floor. The same damped factor still drives all poses continuously.
+Thirteen original generated PNG maps, 128–512px: base color, normal and packed roughness/AO/metalness. All source artwork and bitmap glyphs are locally authored. No external assets or fonts; OPEN_SOURCE_ATTRIBUTION.md is unchanged. docs/materials contains preview maps and hashes; asset reports contain per-GLB metrics and hashes.
 
-PartEntity still owns picking, highlight and transforms. ModelAsset retains the existing URL cache, independent Clone nodes, shared immutable resources, dispose=null and per-path Suspense/error fallback. Only castShadow/receiveShadow flags were added to clones. No asset schema, backend or selection architecture change.
+## Composition, lighting and limits
 
-## Complexity and provenance
+Assembled view retains the readable open-service silhouette with clearer surface separation and restrained green accents. Exploded view exposes PCB markings, metal fins and component housings. Existing studio lighting/environment, shadow map, camera, UI and interaction code are unchanged. Some small markings require focus; labels projected onto side faces can stretch. Surface grain is deliberately subtle. No per-part unique unwrap, manufacturing accuracy, cable simulation, transparent panels or ray-traced AO.
 
-10 unique GLBs total 2,439,576 bytes (2.44 MB decimal). Unique geometry is 60,468 triangles; rendered hardware instances total 67,828 triangles across 65 material meshes. RAM is reused twice and the case fan three times. Shadow rendering adds a depth pass; 65 is the hardware main-pass mesh count, not whole-frame measured draw calls. Demand rendering and DPR cap 1.5 remain; no idle animation, compression or new dependency. No FPS/mobile benchmark claimed.
+## Cost
 
-New system asset metrics, bounds and SHA-256: system-asset-report.json. Revised GPU and RAM metrics: gpu-asset-report.json and ram-ssd-asset-report.json. All geometry is original, locally authored with retained scripts; no external model, texture, logo or image incorporated. No public license assigned. See OPEN_SOURCE_ATTRIBUTION.md for provenance and separate dependency licenses.
+10 GLBs: 4,096,588 bytes, up from 2,439,576 (+1,657,012). Geometry remains 67,828 visible triangles; material meshes increase from 65 to 75 to separate blades/rubber. Unique source PNGs total 44,973 bytes; embedded copies total 262,468. Most payload growth is two UV streams. Estimated decoded RGBA8 texture storage with mipmaps is 9 MiB across unique GLBs, excluding geometry/framebuffers and driver overhead. RAM/fan instances still share their URL resources. No measured FPS/mobile claim; no new dependency or postprocessing.
 
-## Validation performed
+## Validation
 
-- TypeScript typecheck and ESLint passed without diagnostics.
-- Vitest: five files, 16 tests passed. One combined system check parses all 10 unique GLBs with Three GLTFLoader, confirms centered bounds fit all 13 catalog instances and checks total geometry/payload budgets. Existing transform/catalog/GPU/RAM/SSD checks pass.
-- Browser: assembled and full exploded scenes visually reviewed; direct cooler mesh picking selected matching sidebar/inspector; motherboard and GPU selection/focus/highlight checked; DIMM A/B independently selected with correct channels; focus button, labels off/on, reset and 50% keyboard slider checked. The camera follows selection during interpolation. Final console inspection returned no warnings/errors.
-- Existing error/Suspense fallback architecture retained. No repeated synthetic failure test because that logic did not change; earlier checkpoint's RAM/SSD failure smoke remains documented in Git history.
-- Production build completed; public GLB copies checked against source checksums before commit.
+Typecheck and production build passed. Targeted ESLint passed. Seven asset tests passed: geometry/bounds/reuse/budgets plus embedded PNG payload decompression and UV counts. Node tests load geometry with texture bindings removed; actual texture loading/rendering is checked in the browser. The first test-helper attempt used a data URI and hit Node's missing ProgressEvent; switching the helper to an embedded binary GLB resolved it. No runtime workaround was added.
 
-## Run and checkpoint
+Browser checked assembled/exploded visuals, motherboard selection/focus/highlight, direct GPU mesh selection synchronized to sidebar/inspector, labels, reset and 50% continuous slider. No interaction regression observed; final browser console returned no warnings or errors. Loading/fallback logic was untouched and was not failure-injected again.
 
-Preview: http://127.0.0.1:5173/. If stopped, run ./scripts/pc-lab.ps1 dev. The preview was restarted after verifying port 5173 had no listener. Regenerate new hardware using pnpm asset:generate:system (node scripts/generate-system.mjs); GPU and RAM/SSD generators retain their existing commands. Full checks: ./scripts/pc-lab.ps1 validate.
+## Reproduce and checkpoint
 
-One local checkpoint follows ef9bf05; use git log -1 and git status --short for its identifier/state. Commit uses command-scoped Codex <codex@local.invalid>, without changing user Git configuration.
+Run pnpm asset:surface (node scripts/apply-surfaces.mjs) to regenerate base geometry and apply all surfaces; individual base generators alone overwrite surfaces. Preview http://127.0.0.1:5173/. One local checkpoint follows 6180003; use git log -1 for its identifier. No Git identity configuration changed.
 
-## Remaining visual gaps
-
-The machine is a detailed educational open-service layout, not a manufacturing-accurate commercial build. Materials are texture-free: fine silkscreen, brushed normal detail and baked ambient occlusion are absent. Some hardware is naturally occluded assembled; the exploded view exposes it. Cable runs belong to the chassis and separate from component connectors during explosion; there is no cable simulation or collision solver, and intermediate straight-line poses can cross rails. No transparent side panels, liquid cooling, mobile GPU or exhaustive accessibility audit.
-
-Next highest-value visual improvement, only on a separate request: original local PCB silkscreen/material-normal and subtle occlusion maps, plus a close-up pass on physical socket/connector seating. Do not automatically start another phase.
+Next separate phase: unique UV placement and closer connector seating, especially NVMe label visibility and GPU/PSU side-face markings. Do not automatically start it.

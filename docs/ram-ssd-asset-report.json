@@ -4,14 +4,14 @@
     "author": "Codex for PC LAB",
     "source": "scripts/generate-ram-ssd.mjs (original)",
     "externalAssetLicense": null,
-    "bytes": 69888,
-    "sha256": "48e731ab87a56dbdf3dd105d1571f29d343416e3170de0077edb3a37635016fc",
+    "bytes": 140032,
+    "sha256": "f7caa9311b2307b2c5403504478881f57ead27a9268774f9e5fe82bc7f80502c",
     "triangles": 1208,
     "vertices": 2400,
     "meshes": 5,
     "materials": 5,
     "nodes": 6,
-    "textures": 0,
+    "textures": 7,
     "animations": 0,
     "boundsMeters": {
       "min": [
@@ -29,21 +29,32 @@
         0.12300000339746475,
         0.031950000673532486
       ]
-    }
+    },
+    "surfaceSource": "scripts/apply-surfaces.mjs",
+    "embeddedTextureBytes": 28113,
+    "maps": [
+      "polymer-orm",
+      "polymer-normal",
+      "ram-color",
+      "paint-orm",
+      "paint-normal",
+      "brushed-orm",
+      "brushed-normal"
+    ]
   },
   "ssd": {
     "file": "public/models/storage/pc-lab-sata-ssd.glb",
     "author": "Codex for PC LAB",
     "source": "scripts/generate-ram-ssd.mjs (original)",
     "externalAssetLicense": null,
-    "bytes": 29592,
-    "sha256": "8eb4ce54deb0995b2709314aabc51a754e42a79922379c12600112a99468b583",
+    "bytes": 75716,
+    "sha256": "e213d4b19897c62afe42c4e7ac18bdc44c60aa038164c12ee585c626ca5923b6",
     "triangles": 536,
     "vertices": 928,
     "meshes": 4,
     "materials": 4,
     "nodes": 5,
-    "textures": 0,
+    "textures": 7,
     "animations": 0,
     "boundsMeters": {
       "min": [
@@ -61,6 +72,17 @@
         0.07530000060796738,
         0.012199999764561653
       ]
-    }
+    },
+    "surfaceSource": "scripts/apply-surfaces.mjs",
+    "embeddedTextureBytes": 28137,
+    "maps": [
+      "paint-orm",
+      "paint-normal",
+      "ssd-color",
+      "polymer-orm",
+      "polymer-normal",
+      "brushed-orm",
+      "brushed-normal"
+    ]
   }
 }

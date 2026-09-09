@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { Box3, Mesh, Vector3 } from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { loadGeometry } from "./asset-test-helper";
 import { catalog } from "./catalog";
 
 it("keeps every detailed part inside its selection bounds and the system geometry budget", async () => {
@@ -14,10 +14,7 @@ it("keeps every detailed part inside its selection bounds and the system geometr
   for (const [path, part] of paths) {
     const bytes = readFileSync(new URL(`../../public${path}`, import.meta.url));
     uniqueBytes += bytes.length;
-    const { scene } = await new GLTFLoader().parseAsync(
-      bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
-      "",
-    );
+    const { scene } = await loadGeometry(bytes);
     const bounds = new Box3().setFromObject(scene);
     expect(bounds.getCenter(new Vector3()).length()).toBeLessThan(1e-6);
     const size = bounds
@@ -41,7 +38,7 @@ it("keeps every detailed part inside its selection bounds and the system geometr
       }
     });
   }
-  expect(uniqueBytes).toBeLessThan(3_000_000);
+  expect(uniqueBytes).toBeLessThan(4_500_000);
   expect(visibleTriangles).toBeLessThan(100_000);
   expect(visibleMeshes).toBeLessThan(80);
 });

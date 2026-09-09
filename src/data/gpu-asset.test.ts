@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Box3, Mesh, Vector3 } from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { loadGeometry } from "./asset-test-helper";
 import { findComponent } from "./catalog";
 
 const bytes = readFileSync(
@@ -24,22 +24,18 @@ describe("first real GLB asset contract", () => {
     expect(bytes.readUInt32LE(0)).toBe(0x46546c67);
     expect(bytes.readUInt32LE(4)).toBe(2);
     expect(bytes.readUInt32LE(8)).toBe(bytes.length);
-    expect(bytes.length).toBeLessThan(250_000);
+    expect(bytes.length).toBeLessThan(450_000);
     expect(manifest.buffers).toHaveLength(1);
     expect(manifest.buffers[0].uri).toBeUndefined();
-    expect(manifest.images ?? []).toHaveLength(0);
-    expect(manifest.textures ?? []).toHaveLength(0);
+    expect(manifest.images.length).toBeGreaterThan(0);
+    expect(manifest.textures.length).toBeGreaterThan(0);
     expect(manifest.animations ?? []).toHaveLength(0);
     expect(manifest.extensionsRequired ?? []).toHaveLength(0);
     expect(manifest.materials.length).toBeLessThanOrEqual(8);
   });
 
-  it("loads with the actual Three loader and fits centered catalog selection bounds", async () => {
-    const buffer = bytes.buffer.slice(
-      bytes.byteOffset,
-      bytes.byteOffset + bytes.byteLength,
-    );
-    const gltf = await new GLTFLoader().parseAsync(buffer, "");
+  it("loads geometry with the Three loader and fits centered catalog selection bounds", async () => {
+    const gltf = await loadGeometry(bytes);
     const gpu = findComponent("gpu")!;
     const box = new Box3().setFromObject(gltf.scene);
     expect(box.getCenter(new Vector3()).length()).toBeLessThan(0.000001);

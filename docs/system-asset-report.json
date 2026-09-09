@@ -4,14 +4,14 @@
     "author": "Codex for PC LAB",
     "source": "scripts/generate-system.mjs (original)",
     "externalAssetLicense": null,
-    "bytes": 670944,
-    "sha256": "5df55525b696f0c42463dda405da84285b160ebed5ee5a6083f0cbadd0626874",
+    "bytes": 1088444,
+    "sha256": "ae96a4bd1552566494e8bcbe7d788c2f0eeda80aa7ca1ac8405cda37344387aa",
     "triangles": 17328,
     "vertices": 23334,
     "meshes": 7,
     "materials": 7,
     "nodes": 8,
-    "textures": 0,
+    "textures": 8,
     "animations": 0,
     "boundsMeters": {
       "min": [
@@ -29,21 +29,33 @@
         0.2858000099658966,
         0.03099999949336052
       ]
-    }
+    },
+    "surfaceSource": "scripts/apply-surfaces.mjs",
+    "embeddedTextureBytes": 39318,
+    "maps": [
+      "brushed-orm",
+      "brushed-normal",
+      "paint-orm",
+      "paint-normal",
+      "polymer-orm",
+      "polymer-normal",
+      "motherboard-color",
+      "motherboard-orm"
+    ]
   },
   "cooler": {
     "file": "public/models/system/tower-cooler.glb",
     "author": "Codex for PC LAB",
     "source": "scripts/generate-system.mjs (original)",
     "externalAssetLicense": null,
-    "bytes": 195664,
-    "sha256": "e90f0638c4deb7f16f29c396e18f4b726411f73541a83dbc797cfdb62f9276a9",
+    "bytes": 332488,
+    "sha256": "3810432346a1cc9ab66239d8be2d7592b0cc55c3686f8e9a59506796f3fc0f6e",
     "triangles": 5904,
     "vertices": 6462,
-    "meshes": 5,
-    "materials": 5,
-    "nodes": 6,
-    "textures": 0,
+    "meshes": 7,
+    "materials": 7,
+    "nodes": 8,
+    "textures": 6,
     "animations": 0,
     "boundsMeters": {
       "min": [
@@ -61,21 +73,31 @@
         0.09702712297439575,
         0.07422100007534027
       ]
-    }
+    },
+    "surfaceSource": "scripts/apply-surfaces.mjs",
+    "embeddedTextureBytes": 27025,
+    "maps": [
+      "brushed-orm",
+      "brushed-normal",
+      "polymer-orm",
+      "polymer-normal",
+      "paint-orm",
+      "paint-normal"
+    ]
   },
   "fan": {
     "file": "public/models/system/case-fan.glb",
     "author": "Codex for PC LAB",
     "source": "scripts/generate-system.mjs (original)",
     "externalAssetLicense": null,
-    "bytes": 112332,
-    "sha256": "dee94a2296a9fb7adb9d35a96bc5391229395b3a5b19369475357a81d78a9b25",
+    "bytes": 205076,
+    "sha256": "05a46cb29f747a40760170ad87ab75882c3d5f8297ffb16168a17bd4cf7e3aa4",
     "triangles": 3076,
     "vertices": 3738,
-    "meshes": 4,
-    "materials": 4,
-    "nodes": 5,
-    "textures": 0,
+    "meshes": 6,
+    "materials": 6,
+    "nodes": 7,
+    "textures": 6,
     "animations": 0,
     "boundsMeters": {
       "min": [
@@ -93,21 +115,31 @@
         0.09374400228261948,
         0.014415000565350056
       ]
-    }
+    },
+    "surfaceSource": "scripts/apply-surfaces.mjs",
+    "embeddedTextureBytes": 27025,
+    "maps": [
+      "brushed-orm",
+      "brushed-normal",
+      "polymer-orm",
+      "polymer-normal",
+      "paint-orm",
+      "paint-normal"
+    ]
   },
   "cpu": {
     "file": "public/models/system/processor.glb",
     "author": "Codex for PC LAB",
     "source": "scripts/generate-system.mjs (original)",
     "externalAssetLicense": null,
-    "bytes": 23988,
-    "sha256": "1f6f9a3021cc31ec932312af3b6b8c10e2d2ee11b7119f87b39ec90361d4f843",
+    "bytes": 52652,
+    "sha256": "d90d45643a2d862768651cb245b8e76ce75ed6c324758dc1b29cb4d6bf3a8e7a",
     "triangles": 372,
     "vertices": 736,
     "meshes": 4,
     "materials": 4,
     "nodes": 5,
-    "textures": 0,
+    "textures": 4,
     "animations": 0,
     "boundsMeters": {
       "min": [
@@ -125,21 +157,29 @@
         0.055800002068281174,
         0.00925000011920929
       ]
-    }
+    },
+    "surfaceSource": "scripts/apply-surfaces.mjs",
+    "embeddedTextureBytes": 14160,
+    "maps": [
+      "brushed-orm",
+      "brushed-normal",
+      "polymer-orm",
+      "polymer-normal"
+    ]
   },
   "nvme": {
     "file": "public/models/system/nvme.glb",
     "author": "Codex for PC LAB",
     "source": "scripts/generate-system.mjs (original)",
     "externalAssetLicense": null,
-    "bytes": 38756,
-    "sha256": "e6d6cbccc3c34cf83fea1794f93a187f8ca5cc6a4e1986225924b15c7cc6096c",
+    "bytes": 76092,
+    "sha256": "ca33fcdf8d95c92f106d97047cfbc0e092fc6257c10954dd4d8bda5b171b32f9",
     "triangles": 960,
     "vertices": 1166,
     "meshes": 5,
     "materials": 5,
     "nodes": 6,
-    "textures": 0,
+    "textures": 5,
     "animations": 0,
     "boundsMeters": {
       "min": [
@@ -157,21 +197,30 @@
         0.02280000038444996,
         0.004699999932199717
       ]
-    }
+    },
+    "surfaceSource": "scripts/apply-surfaces.mjs",
+    "embeddedTextureBytes": 15341,
+    "maps": [
+      "brushed-orm",
+      "brushed-normal",
+      "polymer-orm",
+      "polymer-normal",
+      "nvme-color"
+    ]
   },
   "psu": {
     "file": "public/models/system/power-supply.glb",
     "author": "Codex for PC LAB",
     "source": "scripts/generate-system.mjs (original)",
     "externalAssetLicense": null,
-    "bytes": 269412,
-    "sha256": "28d449052df5fd17f912241e2e7e3bb5b9ed91f7ad7f1f37565bcab4367d127f",
+    "bytes": 445304,
+    "sha256": "9ac26ca454820d3201df7d6ab4107e073fb2c2cd977407bc05c30ef0a841c39b",
     "triangles": 8728,
     "vertices": 8794,
-    "meshes": 6,
-    "materials": 6,
-    "nodes": 7,
-    "textures": 0,
+    "meshes": 8,
+    "materials": 8,
+    "nodes": 9,
+    "textures": 7,
     "animations": 0,
     "boundsMeters": {
       "min": [
@@ -189,21 +238,32 @@
         0.0901000052690506,
         0.17844998836517334
       ]
-    }
+    },
+    "surfaceSource": "scripts/apply-surfaces.mjs",
+    "embeddedTextureBytes": 28171,
+    "maps": [
+      "brushed-orm",
+      "brushed-normal",
+      "polymer-orm",
+      "polymer-normal",
+      "psu-color",
+      "paint-orm",
+      "paint-normal"
+    ]
   },
   "case": {
     "file": "public/models/system/chassis.glb",
     "author": "Codex for PC LAB",
     "source": "scripts/generate-system.mjs (original)",
     "externalAssetLicense": null,
-    "bytes": 819412,
-    "sha256": "8613b5f8f8dec04927e9d319be2086da49107426b0bf97e773d0fda6c9fc5162",
+    "bytes": 1323768,
+    "sha256": "5d51d808a512db76385c23b91dc14291388ac7a221b21d0ded87102fb69e2212",
     "triangles": 17256,
     "vertices": 29612,
     "meshes": 5,
     "materials": 5,
     "nodes": 6,
-    "textures": 0,
+    "textures": 6,
     "animations": 0,
     "boundsMeters": {
       "min": [
@@ -221,6 +281,16 @@
         0.45524999499320984,
         0.23089998960494995
       ]
-    }
+    },
+    "surfaceSource": "scripts/apply-surfaces.mjs",
+    "embeddedTextureBytes": 27025,
+    "maps": [
+      "brushed-orm",
+      "brushed-normal",
+      "paint-orm",
+      "paint-normal",
+      "polymer-orm",
+      "polymer-normal"
+    ]
   }
 }

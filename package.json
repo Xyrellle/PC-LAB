@@ -14,7 +14,8 @@
     "validate": "tsc --noEmit && eslint . && vitest run && tsc -b && vite build",
     "format": "prettier --write src docs *.json *.ts *.js *.html *.yaml",
     "asset:generate:ram-ssd": "node scripts/generate-ram-ssd.mjs",
-    "asset:generate:system": "node scripts/generate-system.mjs"
+    "asset:generate:system": "node scripts/generate-system.mjs",
+    "asset:surface": "node scripts/apply-surfaces.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",

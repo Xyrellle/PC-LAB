@@ -1,0 +1,106 @@
+[
+  {
+    "name": "brushed-normal",
+    "width": 128,
+    "height": 128,
+    "bytes": 653,
+    "sha256": "26d05521a5a9a569226dcd99151747411d203d6688a315b5ce1c2adb47b338fe",
+    "provenance": "Original generated raster; scripts/surface-maps.mjs"
+  },
+  {
+    "name": "brushed-orm",
+    "width": 128,
+    "height": 128,
+    "bytes": 642,
+    "sha256": "2ba6f0c2840d2aecbad3c8da6eb43502c8024a78cd340f2b93c2c5eacdea9caf",
+    "provenance": "Original generated raster; scripts/surface-maps.mjs"
+  },
+  {
+    "name": "paint-normal",
+    "width": 128,
+    "height": 128,
+    "bytes": 9758,
+    "sha256": "1ee217b06afd2596591d66aebe40556d581c9310524f0be069c455f40d8e289a",
+    "provenance": "Original generated raster; scripts/surface-maps.mjs"
+  },
+  {
+    "name": "paint-orm",
+    "width": 128,
+    "height": 128,
+    "bytes": 3107,
+    "sha256": "20adb4a7166a2d8cdad0cbca6333fc9d0ddd5e4bbfd1b76cfdb7df02cc4be70d",
+    "provenance": "Original generated raster; scripts/surface-maps.mjs"
+  },
+  {
+    "name": "polymer-normal",
+    "width": 128,
+    "height": 128,
+    "bytes": 9758,
+    "sha256": "1ee217b06afd2596591d66aebe40556d581c9310524f0be069c455f40d8e289a",
+    "provenance": "Original generated raster; scripts/surface-maps.mjs"
+  },
+  {
+    "name": "polymer-orm",
+    "width": 128,
+    "height": 128,
+    "bytes": 3107,
+    "sha256": "2b87e01a45e2a7546cf4d30263ed88d8c6219a8a259d132bf729a0a3c2b3bfb9",
+    "provenance": "Original generated raster; scripts/surface-maps.mjs"
+  },
+  {
+    "name": "motherboard-color",
+    "width": 512,
+    "height": 512,
+    "bytes": 7918,
+    "sha256": "3132c1de8b2a40158af187b36fdfba19e139fd3b352aab8a77115c5ded4fcc4b",
+    "provenance": "Original generated raster; scripts/surface-maps.mjs"
+  },
+  {
+    "name": "motherboard-orm",
+    "width": 512,
+    "height": 512,
+    "bytes": 4375,
+    "sha256": "905dcb1615b6f26d1d9f2f84742ffcaca1412cecbbf358c4e3eeb5a709f70c11",
+    "provenance": "Original generated raster; scripts/surface-maps.mjs"
+  },
+  {
+    "name": "ssd-color",
+    "width": 256,
+    "height": 256,
+    "bytes": 1112,
+    "sha256": "14d159a5e513ba1848d8f7f34c23e3eddd75cdeeeb1dd4868295cd0948af77a9",
+    "provenance": "Original generated raster; scripts/surface-maps.mjs"
+  },
+  {
+    "name": "psu-color",
+    "width": 256,
+    "height": 256,
+    "bytes": 1146,
+    "sha256": "53df92c97c07cb00a1380d10f7682a10efa67523c30651d64c40d4b3e096c82a",
+    "provenance": "Original generated raster; scripts/surface-maps.mjs"
+  },
+  {
+    "name": "gpu-color",
+    "width": 256,
+    "height": 256,
+    "bytes": 1128,
+    "sha256": "009b24f6924fcb45d54bc36459bc67cf7773dd4a497919b4c5fadc11f2dd7402",
+    "provenance": "Original generated raster; scripts/surface-maps.mjs"
+  },
+  {
+    "name": "ram-color",
+    "width": 256,
+    "height": 256,
+    "bytes": 1088,
+    "sha256": "1ed8d093b862e0ddca7b2423088599a9b574db1cd8a67a6f78331a35cc14a77c",
+    "provenance": "Original generated raster; scripts/surface-maps.mjs"
+  },
+  {
+    "name": "nvme-color",
+    "width": 256,
+    "height": 256,
+    "bytes": 1181,
+    "sha256": "8e0bca289732539b9c54f4ac7e8bd3467a1ecbf55674bfeed9db6d66ba69a994",
+    "provenance": "Original generated raster; scripts/surface-maps.mjs"
+  }
+]

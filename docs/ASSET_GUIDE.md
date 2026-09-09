@@ -17,7 +17,7 @@ All 13 catalog entities use 10 original GLBs. GPU, RAM and SATA SSD retain categ
 
 ModelAsset uses useGLTF(path, false, false) and Drei Clone inside asset-path-keyed error boundaries and Suspense. Geometry/material resources are cached and shared; independent clones own scene nodes. dispose=null prevents individual instances from disposing shared resources. Selection remains a separate bounding-edge overlay; do not mutate cached materials. Clones cast and receive the studio shadow pass.
 
-Identical repeated components should reuse the exact asset URL. This saves payload and resource duplication but is not InstancedMesh draw batching. RAM contributes five material meshes per instance; each case fan four.
+Identical repeated components should reuse the exact asset URL. This saves payload and resource duplication but is not InstancedMesh draw batching. RAM contributes five material meshes per instance; each case fan six.
 
 Pending and failed assets use the original procedural component under the same transform/picking wrapper. Selected components show category-driven Loading/Simplified labels. A changed URL resets the boundary; retrying a failed same URL requires reload. Draco/Meshopt, external textures, skins, LOD and cache eviction are outside the current contract.
 
@@ -28,6 +28,14 @@ Pending and failed assets use the original procedural component under the same t
 3. Point the existing catalog entry at the file, set measured bounds and review assembled/exploded spacing and focus.
 4. Parse the file through GLTFLoader; check bounds and combined scene cost. Smoke-test direct/sidebar selection, focus and explosion after visual changes. Recheck fallback if loading logic changes.
 
-## Current cost
+## Previous geometry-only checkpoint cost
 
 2,439,576 bytes across 10 unique GLBs; 67,828 hardware triangles and 65 material meshes including repeated instances. The 1024 directional shadow map adds a depth pass, and a local 128-resolution environment is captured once. No texture assets or external HDRI. These are asset counts, not an FPS or whole-frame draw-call benchmark. Compression remains unnecessary for this local checkpoint.
+
+## Original surface workflow
+
+Run pnpm asset:surface to regenerate all geometry and apply embedded surfaces. The individual base generators overwrite textured GLBs. scripts/surface-maps.mjs authors compact PNGs with original bitmap glyphs; scripts/apply-surfaces.mjs embeds them, assigns PBR factors and updates reports. docs/materials previews are documentation, not additional runtime requests.
+
+TEXCOORD_0 contains planar marking UVs (RAM uses its Y/Z broad face). TEXCOORD_1 contains repeating per-face finish UVs. Base color uses sRGB; normal and packed ORM are linear. ORM channels: R authored occlusion, G roughness, B metallic weight; PBR factors multiply map values. Only motherboard uses the AO binding; it is an authored contact mask, not a ray-traced bake. Repeat finish maps, clamp labels. All PNGs are 128, 256 or 512px; no external map/brand/font dependencies. Existing opaque material, cache, selection and fallback contracts apply unchanged. Future unique unwraps should replace stretched planar side-face marks without changing catalog transforms.
+
+Current surface cost: 4,096,588 bytes across ten GLBs; 67,828 visible hardware triangles and 75 material meshes. Thirteen unique PNGs total 44,973 bytes, embedded copies 262,468 bytes. Estimated RGBA8 decoded texture storage including mipmaps is 9 MiB; not a measured GPU-memory/FPS benchmark. Case fans now use six material batches; RAM remains five. See surface-report.json for baseline comparison. Tests validate embedded PNG and UV structure and geometry-only GLTF loading; browser smoke validates actual texture rendering.
