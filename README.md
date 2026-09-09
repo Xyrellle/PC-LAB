@@ -1,6 +1,6 @@
 # PC LAB
 
-A local, client-side 3D desktop computer explorer. React 19, TypeScript, Vite 7, Three.js, React Three Fiber and Drei. Phase 2 loads one original GPU GLB through the catalog; the other 12 components remain procedural, and the procedural GPU is retained as a loading/error fallback. Specifications are illustrative.
+A local, client-side 3D desktop computer explorer. React 19, TypeScript, Vite 7, Three.js, React Three Fiber and Drei. Phase 3 loads original GPU, RAM and SATA SSD GLBs through the catalog: three unique assets across four entities. Nine components remain procedural; each imported component retains its procedural loading/error fallback. Specifications are illustrative.
 
 ## Run
 
@@ -44,7 +44,7 @@ src/data/                catalog and build-preset shape
 src/hooks/               reduced-motion preference
 src/lib/                 transform interpolation and input bounds
 src/types/               PC-domain types
-public/models/           future independent GLB assets
+public/models/           original independent GLB assets
 public/textures/         future texture assets
 docs/                    durable state, roadmap, asset and performance contracts
 ```
@@ -56,3 +56,7 @@ This checkpoint is local only. No remote repository, deployment, backend, compat
 ## Regenerate the original GPU
 
 Run `pnpm asset:generate` (or `node scripts/generate-gpu.mjs` using an available Node runtime) to rebuild the original GLB and its statistics report. This uses the existing Three.js dependency and makes no network requests. The runtime does not execute this generator; it loads the exported file from `public/models/gpu/`.
+
+## Regenerate RAM and SSD
+
+Run `pnpm asset:generate:ram-ssd` or `node scripts/generate-ram-ssd.mjs`. The offline generator writes both original GLBs and `docs/ram-ssd-asset-report.json`. The two DIMM entries share one canonical RAM file.

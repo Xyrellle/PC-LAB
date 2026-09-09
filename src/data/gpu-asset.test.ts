@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Box3, Mesh, Vector3 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { catalog, findComponent } from "./catalog";
+import { findComponent } from "./catalog";
 
 const bytes = readFileSync(
   new URL("../../public/models/gpu/pc-lab-dual-fan.glb", import.meta.url),
@@ -13,10 +13,7 @@ const manifest = JSON.parse(
 );
 
 describe("first real GLB asset contract", () => {
-  it("replaces exactly the GPU and preserves its stable poses", () => {
-    expect(catalog.filter((part) => part.asset).map((part) => part.id)).toEqual(
-      ["gpu"],
-    );
+  it("preserves the GPU asset and its stable poses", () => {
     const gpu = findComponent("gpu")!;
     expect(gpu.assembled.position).toEqual([-0.05, -0.32, 0.05]);
     expect(gpu.exploded.position).toEqual([-0.35, -0.2, 2.7]);

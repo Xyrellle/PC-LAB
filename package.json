@@ -12,7 +12,8 @@
     "test": "vitest run",
     "preview": "vite preview --host 127.0.0.1",
     "validate": "tsc --noEmit && eslint . && vitest run && tsc -b && vite build",
-    "format": "prettier --write src docs *.json *.ts *.js *.html *.yaml"
+    "format": "prettier --write src docs *.json *.ts *.js *.html *.yaml",
+    "asset:generate:ram-ssd": "node scripts/generate-ram-ssd.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",

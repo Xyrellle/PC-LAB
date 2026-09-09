@@ -114,6 +114,7 @@ export const catalog: PCComponent[] = [
     "#7fdcaa",
     "Fast working memory holds the data the processor is actively using. This is the first of two illustrative memory modules.",
     { Type: "Desktop DIMM", Channel: "A", Profile: "Illustrative module" },
+    { path: "/models/ram/pc-lab-dimm.glb", scale: 10, offset: [0, 0, 0] },
   ),
   part(
     "ram-b",
@@ -126,6 +127,7 @@ export const catalog: PCComponent[] = [
     "#7fdcaa",
     "A second memory module demonstrates a paired memory layout. Actual slot placement depends on the motherboard.",
     { Type: "Desktop DIMM", Channel: "B", Profile: "Illustrative module" },
+    { path: "/models/ram/pc-lab-dimm.glb", scale: 10, offset: [0, 0, 0] },
   ),
   part(
     "psu",
@@ -150,6 +152,11 @@ export const catalog: PCComponent[] = [
     "#73878d",
     "Stores files on flash memory with no moving parts. A SATA SSD uses separate data and power connections.",
     { Format: "2.5-inch", Interface: "SATA", Medium: "Flash" },
+    {
+      path: "/models/storage/pc-lab-sata-ssd.glb",
+      scale: 10,
+      offset: [0, 0, 0],
+    },
   ),
   part(
     "nvme",

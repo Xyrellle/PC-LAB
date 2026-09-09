@@ -1,19 +1,16 @@
 # Roadmap
 
-## NOW — completed Phase 2 checkpoint
+## NOW — completed Phase 3
 
-- Preserved the approved local UI and transform-driven assembly.
-- Exactly one original GPU GLB integrated; other 12 parts remain procedural.
-- Reusable geometry-only loader, bounded selection/focus contract, procedural loading/error fallback.
-- Asset size/bounds/materials/provenance recorded; actual GLTFLoader and browser success/failure checks.
+- Original GPU, canonical shared RAM and SATA SSD GLBs: four entities, three unique assets.
+- Independent DIMM selection/poses with shared cached resources; generic loader and procedural fallback preserved.
+- Asset metrics, actual-loader tests, browser success/failure checks, local build and checkpoint.
 
-## NEXT — a separate approved goal
+## NEXT — separate authorization
 
-- Small original asset batch: RAM and SSD first. They are simple enough to verify the same scale/pivot/bounds contract across multiple catalog entries before larger models.
-- Profile the combined batch and decide whether material reuse or compression is justified.
+- Original motherboard GLB using the proven units/pivot/bounds contract.
+- Measure that larger asset before considering compression or additional material optimization.
 
 ## LATER
 
-- Motherboard/chassis/cooling detail, cable routing, educational content, connections, part replacement and build presets.
-- Texture/compression support, cache eviction, general camera fitting or dynamic labels when real requirements justify them.
-- Compatibility, accounts, remote services, publication and deployment only with separate Founder authorization.
+Chassis/cooling detail, cables, educational connections, replacement and build presets. Texture/compression support, cache eviction and dynamic framing only when requirements justify them. Remote services, compatibility, accounts and publication require separate authorization.

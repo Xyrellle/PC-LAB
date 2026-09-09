@@ -1,0 +1,66 @@
+{
+  "ram": {
+    "file": "public/models/ram/pc-lab-dimm.glb",
+    "author": "Codex for PC LAB",
+    "source": "scripts/generate-ram-ssd.mjs (original)",
+    "externalAssetLicense": null,
+    "bytes": 69888,
+    "sha256": "22d386d37e4446415d142d85154722280c04f03868d5efb5c2371bb1c1fcbb25",
+    "triangles": 1208,
+    "vertices": 2400,
+    "meshes": 5,
+    "materials": 5,
+    "nodes": 6,
+    "textures": 0,
+    "animations": 0,
+    "boundsMeters": {
+      "min": [
+        -0.006000000052154064,
+        -0.061500001698732376,
+        -0.015975000336766243
+      ],
+      "max": [
+        0.006000000052154064,
+        0.061500001698732376,
+        0.015975000336766243
+      ],
+      "size": [
+        0.012000000104308128,
+        0.12300000339746475,
+        0.031950000673532486
+      ]
+    }
+  },
+  "ssd": {
+    "file": "public/models/storage/pc-lab-sata-ssd.glb",
+    "author": "Codex for PC LAB",
+    "source": "scripts/generate-ram-ssd.mjs (original)",
+    "externalAssetLicense": null,
+    "bytes": 29592,
+    "sha256": "8eb4ce54deb0995b2709314aabc51a754e42a79922379c12600112a99468b583",
+    "triangles": 536,
+    "vertices": 928,
+    "meshes": 4,
+    "materials": 4,
+    "nodes": 5,
+    "textures": 0,
+    "animations": 0,
+    "boundsMeters": {
+      "min": [
+        -0.02775000035762787,
+        -0.03765000030398369,
+        -0.006099999882280827
+      ],
+      "max": [
+        0.02775000035762787,
+        0.03765000030398369,
+        0.006099999882280827
+      ],
+      "size": [
+        0.05550000071525574,
+        0.07530000060796738,
+        0.012199999764561653
+      ]
+    }
+  }
+}
