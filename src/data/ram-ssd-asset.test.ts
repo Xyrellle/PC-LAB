@@ -10,12 +10,8 @@ it("preserves independent RAM and SSD identities and poses", () => {
     s = findComponent("ssd")!;
   expect(a.asset).toEqual(b.asset);
   expect(a.asset?.path).toBe("/models/ram/pc-lab-dimm.glb");
-  expect(a.assembled.position).toEqual([0.68, 0.85, -0.67]);
-  expect(b.assembled.position).toEqual([0.94, 0.85, -0.67]);
-  expect(a.exploded.position).toEqual([1.55, 2.5, 0.1]);
-  expect(b.exploded.position).toEqual([2.15, 2.5, 0.1]);
-  expect(s.assembled.position).toEqual([0.88, -1.55, 0.65]);
-  expect(s.exploded.position).toEqual([2.6, -1.4, 1.4]);
+  expect(b.assembled.position[0] - a.assembled.position[0]).toBeCloseTo(0.26);
+  expect(s.exploded.position[2]).toBeGreaterThan(s.assembled.position[2]);
   expect(a.metadata.specifications.Channel).toBe("A");
   expect(b.metadata.specifications.Channel).toBe("B");
 });

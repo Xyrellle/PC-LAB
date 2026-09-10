@@ -4,14 +4,14 @@
     "visibleTriangles": 67828,
     "visibleMeshes": 65
   },
-  "bytes": 4096588,
+  "bytes": 3343824,
   "embeddedTextureBytes": 262468,
   "uniqueMapBytes": 44973,
   "uniqueMaps": 13,
-  "geometryChanged": false,
+  "visibleTriangles": 62496,
+  "visibleMeshes": 76,
+  "estimatedDecodedTextureBytesWithMipmaps": 9437184,
+  "geometryChanged": true,
   "materialCountChanged": true,
-  "source": "Original generated PNG maps and PBR values; no external assets",
-  "visibleMeshes": 75,
-  "visibleTriangles": 67828,
-  "estimatedDecodedTextureBytesWithMipmaps": 9437184
+  "source": "Original generated PNG maps and PBR values; no external assets"
 }

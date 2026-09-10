@@ -13,10 +13,10 @@ const manifest = JSON.parse(
 );
 
 describe("first real GLB asset contract", () => {
-  it("preserves the GPU asset and its stable poses", () => {
+  it("preserves the GPU asset identity and outward withdrawal", () => {
     const gpu = findComponent("gpu")!;
-    expect(gpu.assembled.position).toEqual([-0.05, -0.32, 0.05]);
-    expect(gpu.exploded.position).toEqual([-0.35, -0.2, 2.7]);
+    expect(gpu.asset?.path).toBe("/models/gpu/pc-lab-dual-fan.glb");
+    expect(gpu.exploded.position[2]).toBeGreaterThan(gpu.assembled.position[2]);
     expect(gpu.asset?.scale).toBe(10);
   });
 

@@ -187,10 +187,10 @@ for (const z of [-0.044, -0.014, 0.016]) {
 }
 for (let i = 0; i < 7; i++)
   box([0.0035, 0.003, 0.008], [-0.112, 0.013, -0.043 + i * 0.014], "dark");
-box([0.08, 0.002, 0.007], [-0.035, -0.02, -0.061], "board");
+box([0.08, 0.002, 0.007], [-0.035, -0.02, 0.061], "board");
 for (let i = 0; i < 22; i++)
-  box([0.0021, 0.0007, 0.006], [-0.073 + i * 0.0034, -0.0184, -0.061], "gold");
-box([0.025, 0.009, 0.014], [0.071, -0.01, 0.055], "dark");
+  box([0.0021, 0.0007, 0.006], [-0.073 + i * 0.0034, -0.0184, 0.061], "gold");
+box([0.025, 0.009, 0.014], [0.071, -0.01, -0.055], "dark");
 for (const x of [-0.092, 0.092])
   for (const z of [-0.048, 0.048]) {
     add(new THREE.CylinderGeometry(0.002, 0.002, 0.0012, 8), "metal", [
@@ -209,7 +209,8 @@ root.userData = {
   units: "meters",
   author: "Codex for PC LAB",
   provenance: "Original local geometry; no external assets",
-  orientation: "+Z fan face; X long axis; vertical display mount",
+  orientation:
+    "+Z fan face; X long axis; -Y PCIe edge; installation rotation belongs to catalog",
 };
 for (const [key, geometries] of buckets) {
   const merged = mergeGeometries(geometries);
@@ -220,7 +221,7 @@ for (const [key, geometries] of buckets) {
   merged.dispose();
   geometries.forEach((geometry) => geometry.dispose());
 }
-// Vertical display mount: bake +Y fan face into +Z, keep root identity.
+// Preserve canonical +Z fan face; catalog rotates the card into its PCIe installation.
 root.children.forEach((mesh) => mesh.geometry.rotateX(Math.PI / 2));
 // Bake exact bounding-center pivot into geometry; exported root stays identity.
 root.updateMatrixWorld(true);
@@ -257,6 +258,7 @@ const report = {
   materials: Object.keys(materials).length,
   textures: 0,
   animations: 0,
+  authoringCenterMeters: center.toArray(),
   boundsMeters: {
     min: bounds.min.toArray(),
     max: bounds.max.toArray(),

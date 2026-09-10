@@ -8,10 +8,10 @@ All 13 catalog entities use 10 original GLBs. GPU, RAM and SATA SSD retain categ
 
 - Right-handed glTF/Three coordinates; exported GLBs use meters, identity root and a baked bounding-center pivot. The scene uses 1 unit = 0.1 meter; catalog asset.scale is 10 and offsets are zero.
 - The system authoring helper accepts scene units and scales vertices by 0.1 before exporting; older GPU/RAM/SSD generators author directly in meters.
-- GPU now uses +Z fan face for its vertical display mount, +X long axis; bounds in scene units are enclosed by [2.23, 1.32, 0.54]. RAM long axis is Y and broad faces ±X. Board, CPU, SSD, NVMe and fans use +Z inspection faces. PSU fan is on +Y.
+- GPU canonical geometry retains +Z fan face, +X long axis and now -Y contact edge. Its catalog X rotation of +90 degrees installs fans downward and contacts toward the motherboard. RAM long axis is Y and broad faces ±X. Board, CPU, SSD, NVMe and fans use +Z inspection faces. PSU fan is on +Y.
 - Catalog dimensions must conservatively enclose centered scaled geometry. They drive highlight, labels and focus. Do not infer dimensions from filenames or old checkpoints.
 - PartEntity owns assembled/exploded transforms. Position and scale interpolate linearly; rotation uses quaternion slerp through the existing damped factor. Asset animation tracks are unnecessary.
-- Optional focusDirection uses world axes; GPU uses [0.45, 0.35, 1]. Geometry orientation changes require checking focus and bounds. Keep stable IDs even when revising positions for spacing.
+- Optional focusDirection uses world axes; GPU uses [0.65, 0.45, 1]. Geometry orientation changes require checking focus and bounds. Keep stable IDs even when revising positions for spacing.
 
 ## Resources, loading and selection
 
@@ -38,4 +38,12 @@ Run pnpm asset:surface to regenerate all geometry and apply embedded surfaces. T
 
 TEXCOORD_0 contains planar marking UVs (RAM uses its Y/Z broad face). TEXCOORD_1 contains repeating per-face finish UVs. Base color uses sRGB; normal and packed ORM are linear. ORM channels: R authored occlusion, G roughness, B metallic weight; PBR factors multiply map values. Only motherboard uses the AO binding; it is an authored contact mask, not a ray-traced bake. Repeat finish maps, clamp labels. All PNGs are 128, 256 or 512px; no external map/brand/font dependencies. Existing opaque material, cache, selection and fallback contracts apply unchanged. Future unique unwraps should replace stretched planar side-face marks without changing catalog transforms.
 
-Current surface cost: 4,096,588 bytes across ten GLBs; 67,828 visible hardware triangles and 75 material meshes. Thirteen unique PNGs total 44,973 bytes, embedded copies 262,468 bytes. Estimated RGBA8 decoded texture storage including mipmaps is 9 MiB; not a measured GPU-memory/FPS benchmark. Case fans now use six material batches; RAM remains five. See surface-report.json for baseline comparison. Tests validate embedded PNG and UV structure and geometry-only GLTF loading; browser smoke validates actual texture rendering.
+Surface checkpoint 6eabd4a cost: 4,096,588 bytes across ten GLBs; 67,828 visible hardware triangles and 75 material meshes. Thirteen unique PNGs total 44,973 bytes, embedded copies 262,468 bytes. Estimated RGBA8 decoded texture storage including mipmaps is 9 MiB; not a measured GPU-memory/FPS benchmark. Case fans now use six material batches; RAM remains five. See surface-report.json for baseline comparison. Tests validate embedded PNG and UV structure and geometry-only GLTF loading; browser smoke validates actual texture rendering.
+
+## Mechanical anchors
+
+assembly-layout.json defines front +X, rear -X, up +Y, open side +Z and the case/motherboard/socket hierarchy. Anchor offsets and withdrawal vectors are expressed in case axes; parent translations are inherited and parent datums remain unrotated. mounts.ts applies the existing XYZ installation rotation to the measured authored center before adding the mount origin. PartEntity still owns all independent interpolation and picking. Do not parent moving parts to moving scene meshes.
+
+The generation reports now retain authoringCenterMeters. pnpm asset:surface writes compact asset-datums.json (scene-unit centers/bounds) for the runtime catalog. After geometry or layout changes regenerate before preview/build. This preserves centered GLBs, identity asset roots, scale 10 and zero asset offsets while accurately locating sockets/contact surfaces. Catalog bounds are measured, rounded outward and used in the part's local frame. Labels compensate for fixed installation rotation to remain above the component.
+
+The motherboard PCB color/AO projection is tied to authored board coordinates so removing decorative cable geometry cannot move the silkscreen. New case holes, front/rear mounts and PSU/storage brackets share layout datums. Harness endpoints represent connected assembly and unplugged explosion; no physics is implied. Current mechanical checkpoint: 3,343,824 GLB bytes, 62,496 visible hardware triangles and 76 material meshes. Existing 13 maps and estimated 9 MiB texture memory remain.

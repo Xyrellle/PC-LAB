@@ -209,8 +209,18 @@ for (const report of all) {
           );
         const p = [0, 1, 2].map((k) => read(pa, pv, k)),
           n = [0, 1, 2].map((k) => Math.abs(read(na, nv, k)));
-        const u = ram ? p[1] / bounds[1] + 0.5 : p[0] / bounds[0] + 0.5,
-          v = ram ? 0.5 - p[2] / bounds[2] : 0.5 - p[1] / bounds[1];
+        const u = board
+            ? ((p[0] + report.authoringCenterMeters[0]) * 10 - 0.05) /
+                2.4592474 +
+              0.5
+            : ram
+              ? p[1] / bounds[1] + 0.5
+              : p[0] / bounds[0] + 0.5,
+          v = board
+            ? 0.5 - ((p[1] + report.authoringCenterMeters[1]) * 10) / 2.858
+            : ram
+              ? 0.5 - p[2] / bounds[2]
+              : 0.5 - p[1] / bounds[1];
         uv.writeFloatLE(u, i * 8);
         uv.writeFloatLE(v, i * 8 + 4);
         const axis = n.indexOf(Math.max(...n)),
@@ -281,7 +291,17 @@ const summary = {
     0,
   ),
   uniqueMaps: generatedMaps.size,
-  visibleTriangles: 67828,
+  visibleTriangles: all.reduce(
+    (n, r) =>
+      n +
+      r.triangles *
+        (r.file.includes("/ram/")
+          ? 2
+          : r.file.endsWith("/case-fan.glb")
+            ? 3
+            : 1),
+    0,
+  ),
   visibleMeshes: all.reduce(
     (n, r) =>
       n +
@@ -304,7 +324,7 @@ const summary = {
       0,
     ),
   ),
-  geometryChanged: false,
+  geometryChanged: true,
   materialCountChanged: true,
   source: "Original generated PNG maps and PBR values; no external assets",
 };
@@ -313,3 +333,20 @@ await writeFile(
   JSON.stringify(summary, null, 2) + "\n",
 );
 console.log(summary);
+
+await writeFile(
+  new URL("src/data/asset-datums.json", root),
+  JSON.stringify(
+    Object.fromEntries(
+      all.map((r) => [
+        r.file.replace("public", ""),
+        {
+          center: r.authoringCenterMeters.map((v) => v * 10),
+          size: r.boundsMeters.size.map((v) => v * 10),
+        },
+      ]),
+    ),
+    null,
+    2,
+  ) + "\n",
+);

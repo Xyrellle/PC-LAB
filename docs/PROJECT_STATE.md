@@ -1,33 +1,43 @@
 # PC LAB project state
 
-## Current checkpoint — material and surface realism, September 10, 2026
+## Current checkpoint — mechanical layout correction, September 10, 2026
 
-Completed from 6180003. All 13 component entities retain their geometry, catalog poses, selection/focus, labels, inspector, continuous explosion, GLB contract and procedural fallback. Local only; no remote, push, deployment or publication.
+Continued from approved 6eabd4a using the supplied real desktop photo as a physical layout reference only. No brands, commercial geometry or cosmetic design copied. Conventional tower topology now takes priority over display-style positioning. Local only; no remote, push, PR, deployment or publication.
 
-## Surface upgrades
+## Installed relationships
 
-Motherboard: original 512px PCB trace/silkscreen map, socket and slot identifiers, resistor references, mounting rings and authored contact-shadow mask. Socket metal, gold contacts, chips, VRM fins and board now have distinct PBR responses. The contact shadows are hand-authored masks aligned to component locations, not ray-traced baked AO.
+Case axes: front +X, rear -X, up +Y, open service side +Z. The motherboard tray is at Z=-1.10, with the PCB at Z=-0.99 on six standoffs. Rear-facing I/O apertures align with a rear surround; expansion-slot rails now occupy the rear YZ plane. Front intake plates attach to structural rails; the upper rear exhaust plate has a cradle tied to the roof and rear upright.
 
-GPU: graphite shroud markings/seams, dark polymer fans, brushed aluminum and gold contacts. RAM: spreader markings, distinct green PCB and contacts. SATA SSD: original casing label/borders with separate connector plastic. NVMe: PCB/label artwork with distinct chips and contacts; the label is partly occluded by existing packages. PSU: modular power markings, painted housing, grille metal, polymer fan and rubber mounts. Cooler and all case fans: polymer blades separated from aluminum fins/fasteners, copper pipes and rubber pads. Chassis/cables: paint grain, brushed structural metal and low-gloss cable finish.
+CPU sits on the socket contact plane. The retained tower cooler is rotated so its cold plate contacts the CPU and its fan faces the front intake direction. Heatpipe bends remain above the contact face. Separate RAM IDs seat their contact edges in the two DIMM slots. NVMe lies parallel to the PCB on a modeled M.2 socket/standoff between CPU and PCIe.
 
-Thirteen original generated PNG maps, 128–512px: base color, normal and packed roughness/AO/metalness. All source artwork and bitmap glyphs are locally authored. No external assets or fonts; OPEN_SOURCE_ATTRIBUTION.md is unchanged. docs/materials contains preview maps and hashes; asset reports contain per-GLB metrics and hashes.
+GPU is installed horizontally, fans down, bracket toward the rear, length toward the front, edge contacts in the primary PCIe slot. The detailed GPU remains; its connector edge and auxiliary socket were corrected to the appropriate sides. The obsolete vertical support shelf and riser were removed.
 
-## Composition, lighting and limits
+PSU mounts bottom/rear on rails beneath a vented shroud, with its grille facing the shroud opening and modular ports facing the internal routing area. SATA SSD sits in a captive lower-front bracket attached to the floor. Original fan, PSU, CPU, NVMe, RAM and SSD GLBs remain byte-identical to 6eabd4a.
 
-Assembled view retains the readable open-service silhouette with clearer surface separation and restrained green accents. Exploded view exposes PCB markings, metal fins and component housings. Existing studio lighting/environment, shadow map, camera, UI and interaction code are unchanged. Some small markings require focus; labels projected onto side faces can stretch. Surface grain is deliberately subtle. No per-part unique unwrap, manufacturing accuracy, cable simulation, transparent panels or ray-traced AO.
+## Anchors and explosion
 
-## Cost
+assembly-layout.json is the shared case-axis anchor specification used by the chassis authoring script and catalog. mounts.ts resolves parent translations and installation rotations; it does not reparent scene nodes. asset-datums.json is regenerated with measured authoring-center corrections and dimensions, so centered GLBs land on physical datums rather than guessed bounding centers. Parent datums (case, motherboard, CPU socket) remain unrotated; child orientations are specified in case axes.
 
-10 GLBs: 4,096,588 bytes, up from 2,439,576 (+1,657,012). Geometry remains 67,828 visible triangles; material meshes increase from 65 to 75 to separate blades/rubber. Unique source PNGs total 44,973 bytes; embedded copies total 262,468. Most payload growth is two UV streams. Estimated decoded RGBA8 texture storage with mipmaps is 9 MiB across unique GLBs, excluding geometry/framebuffers and driver overhead. RAM/fan instances still share their URL resources. No measured FPS/mobile claim; no new dependency or postprocessing.
+CPU, cooler, RAM, GPU and NVMe withdraw outward from the board, inheriting its smaller tray withdrawal. Different outward distances expose the stack. Front fans separate forward, rear fan backward, PSU slides rearward, and SSD separates from its bracket toward the service side. Installation orientations remain fixed at both endpoints. The existing continuous damped interpolation engine is unchanged.
+
+Default camera shows the installed tower from the front/open-side quarter. The exploded overview moves toward the rear/open-side quarter to expose the withdrawn PSU. Labels remain above rotated parts; highlight boxes rotate with their assets. Selection, inspector, focus, reset, loader/cache and procedural fallback remain intact.
+
+## Cabling
+
+Chassis-owned lightweight bundles originate at the PSU's modeled modular sockets and terminate at board 24-pin, EPS and GPU auxiliary plugs. SATA power/data reach the SSD and board SATA header. A front I/O lead runs from the top/front control block to the board header. Routing openings match behind-tray transitions. Cable curves use restrained tangents to avoid excessive overshoot. Harnesses remain with the chassis and are displayed unplugged during explosion; there is no cable physics or live endpoint attachment.
+
+## Cost and provenance
+
+All 13 entities still use 10 original GLBs. Only four GLB files changed: chassis, motherboard, GPU and cooler. All 13 original surface maps remain unchanged. Payload is 3,343,824 bytes (3.34 MB), versus 4,096,588 at 6eabd4a. Visible hardware is 62,496 triangles across 76 material meshes. Removed display mounts/decorative routing and revised chassis perforations offset new mounting geometry. Estimated decoded textures remain 9 MiB including mipmaps; no FPS or mobile benchmark claimed. No new external assets or dependencies.
 
 ## Validation
 
-Typecheck and production build passed. Targeted ESLint passed. Seven asset tests passed: geometry/bounds/reuse/budgets plus embedded PNG payload decompression and UV counts. Node tests load geometry with texture bindings removed; actual texture loading/rendering is checked in the browser. The first test-helper attempt used a data URI and hit Node's missing ProgressEvent; switching the helper to an embedded binary GLB resolved it. No runtime workaround was added.
+Typecheck, targeted lint and production build passed. Nineteen relevant catalog/asset/transform/mount tests passed. New checks cover socket/cold-plate contact, RAM and M.2 seating, horizontal GPU and fan normals, rear bracket alignment, centered-asset placement and selected major-part AABB clearances at 0/25/50/75/100%. These are targeted coarse checks, not a complete triangle-level collision simulation. Affected geometry/anchor checks were repeated only after final corrections.
 
-Browser checked assembled/exploded visuals, motherboard selection/focus/highlight, direct GPU mesh selection synchronized to sidebar/inspector, labels, reset and 50% continuous slider. No interaction regression observed; final browser console returned no warnings or errors. Loading/fallback logic was untouched and was not failure-injected again.
+Browser: assembled and exploded visuals inspected, PSU and GPU focus checked, direct GPU mesh picking synchronized to sidebar/inspector, partial slider and separate RAM selection checked. No observed interaction regression; final browser console contained no warnings or errors. Fallback logic was not changed or failure-injected again.
 
-## Reproduce and checkpoint
+## Reproduce / remaining compromises
 
-Run pnpm asset:surface (node scripts/apply-surfaces.mjs) to regenerate base geometry and apply all surfaces; individual base generators alone overwrite surfaces. Preview http://127.0.0.1:5173/. One local checkpoint follows 6180003; use git log -1 for its identifier. No Git identity configuration changed.
+Run pnpm asset:surface after changing layout or authored geometry; it regenerates the GLBs, center datums and reports while preserving the surface workflow. Start the local preview with pnpm dev. One local checkpoint follows 6eabd4a; consult git log -1 for its hash. Command-scoped commit identity only.
 
-Next separate phase: unique UV placement and closer connector seating, especially NVMe label visibility and GPU/PSU side-face markings. Do not automatically start it.
+This is an illustrative ATX-style service chassis, not a dimension-certified commercial enclosure. Mounting hardware and cable plugs are simplified; cables disconnect visually in exploded mode; not every small fastener is independently animated. Some seated hardware is naturally occluded. No exact screw threads, latch operation or exhaustive swept-volume collision solver. Existing planar marking limitations remain. Do not begin another phase automatically.

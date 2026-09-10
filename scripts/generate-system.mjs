@@ -1,7 +1,7 @@
 // Original PC LAB hardware, authored in scene units and exported in meters.
 // Material-batched solids, swept fan blades, perforated plates and routed tubes.
 import * as T from "three";
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { authorModel } from "./author-model.mjs";
 const palette = {
   metal: "#859397",
@@ -16,12 +16,25 @@ const palette = {
   accent: "#64b68b",
   ink: "#a4b4b0",
 };
+const layout = JSON.parse(
+  await readFile(
+    new URL("../src/data/assembly-layout.json", import.meta.url),
+    "utf8",
+  ),
+);
+const boardOrigin = layout.mounts.motherboard.offset;
+const atBoard = (p) => p.map((v, i) => v + boardOrigin[i]);
 const reports = {};
 const model = (name) => authorModel(`PC_LAB_${name}`, palette);
 function tube(m, points, radius, mat = "cable", segments = 24) {
   m.add(
     new T.TubeGeometry(
-      new T.CatmullRomCurve3(points.map((p) => new T.Vector3(...p))),
+      new T.CatmullRomCurve3(
+        points.map((p) => new T.Vector3(...p)),
+        false,
+        mat === "cable" || mat === "accent" ? "catmullrom" : "centripetal",
+        0.12,
+      ),
       segments,
       radius,
       6,
@@ -212,11 +225,11 @@ cylinder(b, 0.115, 0.026, [-0.48, -0.91, 0.08], "metal", undefined, 24);
 ring(b, 0.116, 0.013, [-0.48, -0.91, 0.1], "dark");
 // Layered rear I/O port stack, dark apertures and connector tongues.
 for (let i = 0; i < 5; i++) {
-  b.box([0.27, 0.23, 0.24], [-1.0, 0.05 + i * 0.25, 0.14], "metal");
-  b.box([0.19, 0.12, 0.012], [-1, 0.05 + i * 0.25, 0.267], "dark");
+  b.box([0.3, 0.23, 0.24], [-1.095, 0.05 + i * 0.25, 0.14], "metal");
+  b.box([0.012, 0.12, 0.19], [-1.252, 0.05 + i * 0.25, 0.14], "dark");
   b.box(
-    [0.12, 0.024, 0.015],
-    [-1, 0.05 + i * 0.25, 0.276],
+    [0.015, 0.024, 0.12],
+    [-1.26, 0.05 + i * 0.25, 0.14],
     i % 2 ? "pcb" : "contacts",
   );
 }
@@ -233,6 +246,7 @@ for (let i = 0; i < 9; i++) {
 for (let i = 0; i < 65; i++) {
   const x = -0.87 + (i % 13) * 0.14,
     y = -0.13 - Math.floor(i / 13) * 0.12;
+  if (x > -0.72 && x < 0.19 && y > -0.4 && y < -0.1) continue;
   b.box([0.053, 0.027, 0.018], [x, y, 0.037], "dark");
   for (const dx of [-0.031, 0.031])
     b.box([0.009, 0.024, 0.012], [x + dx, y, 0.036], "metal");
@@ -263,18 +277,12 @@ for (let i = 0; i < 12; i++)
 for (let i = 0; i < 4; i++) {
   b.box([0.14, 0.12, 0.1], [0.98, -0.98 + i * 0.15, 0.07], "dark");
 }
-for (let i = 0; i < 5; i++)
-  tube(
-    b,
-    [
-      [1.1, 0.6 - i * 0.07, 0.17],
-      [1.22, 0.6 - i * 0.07, 0.2],
-      [1.25, -0.25, 0.16],
-      [1.2, -1.3, 0.09],
-    ],
-    0.015,
-    i === 2 ? "accent" : "dark",
-  );
+// M.2 keyed socket and threaded stand-off aligned to the retained NVMe asset.
+b.box([0.09, 0.24, 0.07], [-0.625, -0.25, 0.065], "dark");
+cylinder(b, 0.025, 0.05, [0.108, -0.25, 0.052], "contacts");
+// CPU EPS and front-panel pin headers terminate the chassis-owned harness.
+b.box([0.27, 0.12, 0.12], [-0.6, 1.3, 0.1], "dark");
+b.box([0.23, 0.07, 0.06], [0.35, -1.32, 0.07], "dark");
 reports.motherboard = await b.save(
   "public/models/system/motherboard.glb",
   "Original layered ATX-style board; component positions coordinated with the catalog.",
@@ -293,9 +301,9 @@ for (const x of [-0.28, -0.17, -0.06, 0.06, 0.17, 0.28]) {
   tube(
     c,
     [
-      [x, -0.46, -0.27],
-      [x, -0.51, -0.2],
-      [x, -0.44, 0.07],
+      [x, -0.42, -0.27],
+      [x, -0.4, -0.2],
+      [x, -0.41, 0.07],
       [x, 0.41, 0.07],
     ],
     0.022,
@@ -402,10 +410,11 @@ reports.psu = await p.save(
   "public/models/system/power-supply.glb",
   "Original vented PSU housing with top fan, grille, sockets and fasteners.",
 );
-// Open service chassis: formed rails, perforated rear tray, mounts, feet, brackets.
+// Retain the open service frame, with conventional front/rear planes and bays.
 const k = model("Service_Chassis");
-for (const x of [-1.45, 1.72])
-  for (const z of [-1.12, 1.03]) {
+const { front, rear, top, floor, tray, shroud } = layout.case;
+for (const x of [rear, front])
+  for (const z of [-1.22, 1.03]) {
     k.box([0.065, 4.28, 0.075], [x, 0, z], "housing");
     k.box([0.023, 4.25, 0.015], [x + 0.044, 0, z + 0.044], "metal");
     for (const y of [-2.08, 2.08]) {
@@ -413,88 +422,230 @@ for (const x of [-1.45, 1.72])
       screw(k, x, y, z + 0.082, 0.032);
     }
   }
-for (const y of [-2.15, 2.15])
-  for (const z of [-1.12, 1.03])
-    k.box([3.28, 0.075, 0.1], [0.135, y, z], "housing");
-for (const y of [-2.15, 2.15])
-  for (const x of [-1.45, 1.72])
-    k.box([0.1, 0.075, 2.2], [x, y, -0.04], "housing");
-k.box([3.2, 0.06, 2.12], [0.13, -2.16, -0.04], "housing");
-// Tray has real holes rather than painted dots, with separate cable-routing channel.
-const holes = [];
-for (let y = -1.7; y < 1.9; y += 0.2)
-  for (let x = 1.16; x < 1.55; x += 0.16) holes.push([x, y, 0.044]);
-plate(k, 3.1, 4.13, 0.035, [0.1, 0, -1.14], "housing", holes, 0.06);
-for (let i = 0; i < 7; i++) {
-  k.box([1.78, 0.025, 0.035], [-0.2, -0.25 - i * 0.15, -1.07], "metal");
-}
-for (const x of [-1.05, 0.97])
-  for (const y of [-0.98, 1.53])
-    cylinder(k, 0.033, 0.13, [x, y, -1.04], "contacts");
+for (const y of [floor, top])
+  for (const z of [-1.22, 1.03])
+    k.box([3.3, 0.075, 0.1], [0.12, y, z], "housing");
+for (const y of [floor, top])
+  for (const x of [rear, front])
+    k.box([0.1, 0.075, 2.3], [x, y, -0.09], "housing");
+k.box([3.2, 0.06, 2.22], [0.12, floor, -0.09], "housing");
 for (const x of [-1.23, 1.46])
-  for (const z of [-0.82, 0.73]) {
-    k.box([0.36, 0.17, 0.47], [x, -2.28, z], "dark");
+  for (const z of [-0.88, 0.73]) {
+    k.box([0.36, 0.17, 0.47], [x, -2.28, z], "rubber");
     k.box([0.33, 0.08, 0.44], [x, -2.18, z], "metal");
   }
-// Upper grille bars leave hardware open to light and view.
 for (let i = 0; i < 19; i++)
-  k.box([0.022, 0.025, 1.77], [-1.26 + i * 0.154, 2.16, -0.05], "metal");
-// Front intake mounting strips and screw holes, unobstructed service side.
-for (const x of [1.12, 1.67])
-  k.box([0.045, 3.15, 0.055], [x, 0.29, -0.2], "housing");
-
-// Chassis-owned sleeved power runs and retaining combs; connectors separate on explosion.
-for (let i = 0; i < 6; i++)
-  tube(
-    k,
-    [
-      [0.35 + i * 0.04, -1.75, -0.67],
-      [0.85 + i * 0.04, -1.6, -0.8],
-      [1.33 + i * 0.035, -1.1, -0.83],
-      [1.33 + i * 0.035, 0.67, -0.83],
-      [1.12 + i * 0.015, 0.84, -0.76],
-    ],
-    0.016,
-    i === 2 ? "accent" : "dark",
-    32,
-  );
-for (const y of [-1.0, -0.45, 0.1, 0.6])
-  k.box([0.25, 0.05, 0.055], [1.42, y, -0.8], "housing");
-for (let i = 0; i < 4; i++)
-  tube(
-    k,
-    [
-      [0.76, -0.26 + i * 0.035, 0.06],
-      [1.03, -0.24 + i * 0.035, 0.05],
-      [1.29, -0.55, -0.45],
-      [1.32, -1.5, -0.73],
-    ],
-    0.014,
-    i === 1 ? "accent" : "dark",
-    24,
-  );
-// Vertical GPU support shelf and PCIe riser, routed behind the card.
-k.box([2.2, 0.045, 0.38], [-0.06, -1.02, 0.01], "housing");
-for (const x of [-1.03, 0.97]) {
-  k.box([0.07, 0.18, 0.08], [x, -1.1, 0], "metal");
-  screw(k, x, -1.0, 0.18);
+  k.box([0.022, 0.025, 1.88], [-1.26 + i * 0.154, top + 0.01, -0.1], "metal");
+// Routing openings align to the power loom, EPS lead and front panel lead.
+const routing = [
+  [1.15, -1.47, 0.17],
+  [0.7, -1.51, 0.17],
+  [1.23, 0.76, 0.14],
+  [-0.78, 1.92, 0.13],
+  [1.23, -0.7, 0.13],
+  [0.75, -1.25, 0.12],
+];
+plate(
+  k,
+  3.1,
+  4.13,
+  0.035,
+  [0.1, 0, tray],
+  "housing",
+  routing.map(([x, y, r]) => [x - 0.1, y, r]),
+  0.06,
+);
+for (const [x, y, r] of routing)
+  ring(k, r, 0.014, [x, y, tray + 0.022], "rubber");
+for (const x of [-1.06, 1.06])
+  for (const y of [-1.3, 0, 1.3]) {
+    const p = atBoard([x, y, -0.057]);
+    cylinder(k, 0.035, 0.065, p, "contacts");
+  }
+// Transform a perforated plate onto a front/rear YZ mounting plane.
+function endPlate(at, w, h, holes) {
+  const proxy = {
+    add: (g, mat, p = [0, 0, 0]) => {
+      g.translate(...p);
+      g.rotateY(Math.PI / 2);
+      g.translate(...at);
+      k.add(g, mat);
+    },
+  };
+  plate(proxy, w, h, 0.03, [0, 0, 0], "housing", holes, 0.03);
 }
-for (let i = 0; i < 10; i++)
-  tube(
-    k,
-    [
-      [-0.7 + i * 0.065, -0.3, -0.16],
-      [-0.7 + i * 0.065, -0.3, -0.38],
-      [-0.7 + i * 0.065, -0.2, -0.67],
-    ],
-    0.014,
-    "dark",
-    8,
+for (const id of ["fan-top", "fan-bottom", "fan-rear"]) {
+  const m = layout.mounts[id];
+  const rearFan = id === "fan-rear";
+  endPlate([rearFan ? rear : front, m.offset[1], m.offset[2]], 1.04, 1.04, [
+    [0, 0, 0.415],
+  ]);
+}
+// Front fan rails physically join the frames to the case floor and roof.
+for (const z of [-0.49, 0.59])
+  k.box([0.05, 3.22, 0.065], [front, 0.47, z], "housing");
+// Rear exhaust cradle joins its plate to the roof and open-side rear upright.
+for (const y of [0.76, 1.84])
+  k.box([0.05, 0.05, 1.36], [rear, y, 0.35], "housing");
+k.box([0.05, 1.41, 0.05], [rear, 1.445, -0.31], "housing");
+// Rear I/O surround: apertures face -X, beside the rear exhaust fan.
+for (const z of [-1.12, -0.66])
+  k.box([0.04, 1.5, 0.045], [rear, 0.93, z], "metal");
+for (const y of [0.18, 1.68])
+  k.box([0.04, 0.04, 0.6], [rear, y, -0.94], "metal");
+// Rear expansion slots are on the rear YZ wall, not the motherboard tray.
+for (const y of [-0.075, -0.69, -0.91, -1.1])
+  k.box([0.05, 0.035, 2.25], [rear, y, -0.095], "metal");
+for (const z of [-1.0, 0.52])
+  k.box([0.065, 1.05, 0.045], [rear, -0.57, z], "housing");
+for (const y of [-0.16, -0.38, -0.6, -0.82])
+  cylinder(k, 0.025, 0.015, [rear + 0.025, y, 0.53], "metal", [
+    0,
+    0,
+    Math.PI / 2,
+  ]);
+// PSU rear flange and lower slide rails. Fan draws through the vented shroud.
+for (const z of [-0.87, 0.87])
+  k.box([1.9, 0.045, 0.09], [-0.53, -2.1, z], "metal");
+for (const y of [-2.16, -1.17])
+  k.box([0.04, 0.04, 2.25], [rear, y, -0.095], "housing");
+for (const z of [-0.9, 0.9])
+  k.box([0.04, 0.87, 0.065], [rear, -1.655, z], "housing");
+const deck = {
+  add: (g, mat, p = [0, 0, 0]) => {
+    g.translate(...p);
+    g.rotateX(Math.PI / 2);
+    g.translate(-0.53, shroud, 0);
+    k.add(g, mat);
+  },
+};
+plate(deck, 1.9, 1.91, 0.035, [0, 0, 0], "housing", [[0, 0, 0.57]], 0.025);
+for (let i = -5; i <= 5; i++)
+  k.box([1.17, 0.018, 0.022], [-0.53, shroud + 0.025, i * 0.1], "metal");
+// Open inspection window in the PSU shroud side.
+for (const y of [-1.23, -2.03])
+  k.box([1.9, 0.17, 0.035], [-0.53, y, 0.96], "housing");
+for (const x of [-1.42, 0.36])
+  k.box([0.12, 0.72, 0.035], [x, -1.63, 0.96], "housing");
+// Captive SATA drive bracket in the lower front storage bay.
+const drive = layout.mounts.ssd.offset;
+k.box([0.68, 0.88, 0.04], [drive[0], drive[1], drive[2] - 0.084], "housing");
+for (const dx of [-0.3, 0.3]) {
+  k.box(
+    [0.045, 0.83, 0.13],
+    [drive[0] + dx, drive[1], drive[2] - 0.035],
+    "metal",
   );
+  for (const dy of [-0.32, 0.32])
+    screw(k, drive[0] + dx, drive[1] + dy, drive[2] + 0.03, 0.018);
+}
+k.box([0.68, 0.1, 0.16], [drive[0], -2.09, drive[2] - 0.08], "housing");
+// Routed harnesses are attached to case channels; shown unplugged when exploded.
+// Each bundle starts at a modeled modular PSU socket and ends at a modeled plug.
+function bundle(points, count = 4, radius = 0.012) {
+  for (let i = 0; i < count; i++)
+    tube(
+      k,
+      points.map((p, j) => [
+        p[0],
+        p[1] + (i - (count - 1) / 2) * 0.027,
+        p[2] + (j === 0 ? i * 0.018 : 0),
+      ]),
+      radius,
+      i === 1 ? "accent" : "cable",
+      28,
+    );
+}
+const psu = layout.mounts.psu.offset;
+const powerStart = (z) => [psu[0] + 0.897, psu[1] - 0.18, z];
+const main = atBoard([1.075, 0.38, 0.22]);
+bundle(
+  [
+    powerStart(-0.55),
+    [0.64, -1.93, -0.55],
+    [1.23, -1.4, -1.19],
+    [1.23, 0.76, -1.19],
+    [1.23, 0.76, -0.87],
+    main,
+  ],
+  6,
+);
+k.box([0.13, 0.5, 0.1], main, "dark");
+const eps = atBoard([-0.6, 1.3, 0.21]);
+bundle(
+  [
+    powerStart(-0.26),
+    [0.62, -1.95, -0.3],
+    [0.7, -1.45, -1.19],
+    [-0.78, 1.92, -1.19],
+    [-0.78, 1.92, -0.83],
+    eps,
+  ],
+  4,
+  0.01,
+);
+k.box([0.27, 0.12, 0.1], eps, "dark");
+// GPU auxiliary socket is now on the open-side edge of the horizontal card.
+const gpuPower = [0.38, -0.27, 0.3];
+bundle(
+  [
+    powerStart(0.03),
+    [0.66, -1.86, 0.12],
+    [0.72, -0.88, 0.6],
+    [0.56, -0.3, 0.6],
+    gpuPower,
+  ],
+  4,
+  0.014,
+);
+k.box([0.25, 0.1, 0.14], gpuPower, "dark");
+// SATA power and data terminate at the two lower-edge sockets.
+bundle(
+  [
+    powerStart(0.32),
+    [0.76, -1.94, 0.35],
+    [0.97, -2.04, 0.53],
+    [1.0, -1.98, 0.55],
+  ],
+  3,
+  0.008,
+);
+tube(
+  k,
+  [
+    [1.23, -1.98, 0.55],
+    [1.4, -1.86, 0.45],
+    [1.4, -0.7, -0.85],
+    atBoard([0.98, -0.68, 0.13]),
+  ],
+  0.016,
+  "cable",
+  26,
+);
+// Front I/O lead: top/front control block to motherboard bottom-edge header.
+k.box([0.18, 0.1, 0.28], [front - 0.12, top - 0.07, 0.55], "dark");
+tube(
+  k,
+  [
+    [front - 0.12, top - 0.12, 0.55],
+    [1.47, 1.8, -0.85],
+    [1.23, 0.76, -0.85],
+    [1.23, 0.76, -1.19],
+    [0.75, -1.25, -1.19],
+    [0.75, -1.25, -0.91],
+    atBoard([0.35, -1.32, 0.12]),
+  ],
+  0.018,
+  "cable",
+  32,
+);
+for (const y of [-1.0, -0.3, 0.4])
+  k.box([0.24, 0.06, 0.05], [1.23, y, -1.16], "housing");
 reports.case = await k.save(
   "public/models/system/chassis.glb",
-  "Original open-service chassis with perforated routing tray, frame rails, feet and mounting details.",
+  "Original service frame corrected to conventional tower topology: tray standoffs, rear I/O and expansion openings, vented PSU shroud, front/rear fan mounts, captive SSD bracket and terminated harnesses.",
 );
+
 await writeFile(
   new URL("../docs/system-asset-report.json", import.meta.url),
   JSON.stringify(reports, null, 2) + "\n",

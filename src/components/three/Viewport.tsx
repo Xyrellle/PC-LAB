@@ -15,7 +15,7 @@ type Props = {
   showLabels: boolean;
   onSelect: (id: string | null) => void;
 };
-const home = new Vector3(-2.8, 2.5, 7.4);
+const home = new Vector3(3.3, 2.0, 6.5);
 function Scene({
   explosion,
   selectedId,
@@ -69,8 +69,9 @@ function Scene({
           .multiplyScalar(distance),
       );
     } else {
-      desired.target.set(0, factor.current * 0.3, 0);
-      desired.position.copy(home).multiplyScalar(1 + factor.current * 0.4);
+      desired.target.set(0, 0, factor.current * 0.9);
+      desired.position.copy(home).multiplyScalar(1 + factor.current * 0.23);
+      desired.position.x -= factor.current * 7;
     }
     camera.position.lerp(desired.position, alpha);
     controls.current.target.lerp(desired.target, alpha);
@@ -207,7 +208,7 @@ export default function Viewport(props: Props) {
         aria-label="Interactive 3D computer. Select parts using the component list or pointer."
         frameloop="demand"
         dpr={[1, 1.5]}
-        camera={{ position: [-2.8, 2.5, 7.4], fov: 42, near: 0.05, far: 100 }}
+        camera={{ position: [3.3, 2.0, 6.5], fov: 42, near: 0.05, far: 100 }}
         gl={{ antialias: true, alpha: true }}
         onPointerMissed={() => props.onSelect(null)}
         fallback={

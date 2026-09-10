@@ -3,14 +3,19 @@
   "author": "Codex for PC LAB",
   "source": "scripts/generate-gpu.mjs (original)",
   "externalAssetLicense": null,
-  "bytes": 357016,
-  "sha256": "b41cba435648d1a54033d07e5f7429587b044f6d402ba8e907801abd776018c9",
+  "bytes": 357048,
+  "sha256": "573e13aa7c322d51a69881d8af2eb0461d28d9ab1d33a8955feafb16405f9066",
   "triangles": 5100,
   "vertices": 7166,
   "meshes": 7,
   "materials": 7,
   "textures": 7,
   "animations": 0,
+  "authoringCenterMeters": [
+    -0.003275003284215927,
+    0,
+    -0.0009749997407197952
+  ],
   "boundsMeters": {
     "min": [
       -0.11092500388622284,

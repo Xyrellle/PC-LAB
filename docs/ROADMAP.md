@@ -1,17 +1,19 @@
 # Roadmap
 
-## NOW — completed material and surface pass
+## NOW — completed mechanical layout correction
 
-- Original PCB traces, silkscreen and authored contact shadows.
-- Compact embedded labels, normals and roughness maps across existing hardware.
-- Separate painted metal, aluminum, copper, PCB, plastic, rubber and cable finishes.
-- Existing geometry, lighting, UI, poses and interactions retained.
-- Asset contracts and browser smoke checked; local checkpoint only.
+- Conventional case axes, motherboard tray/standoffs, rear I/O and expansion openings.
+- CPU/cooler contact, separate seated DIMMs and motherboard-mounted NVMe.
+- Horizontal PCIe GPU; removed vertical display support/riser.
+- Bottom/rear PSU bay, vented shroud, captive SSD bracket, attached front/rear fan mounts.
+- Terminated power/data/front-panel harnesses and matching routing openings.
+- Shared conceptual anchors and continuous mechanically directed explosion.
+- Existing original geometry detail, surface maps and interactions preserved.
 
-## NEXT — separate visual goal
+## NEXT — only on a separate request
 
-Unique UV placement and connector seating close-ups. Improve NVMe label exposure and side-face markings. Profile before increasing texture resolution or adding postprocessing.
+Close-up mounting tolerances, connector latches and improved marking UV placement. Consider an explicit unplugging/fastener sequence if a step-by-step assembly lesson is desired. Do not automatically begin it.
 
 ## LATER
 
-Optional removable panels, cable-aware motion, educational connections and part replacement. Mobile profiling, adaptive quality and compression when measured cost warrants it. Remote repositories, services and publishing require separate authorization.
+Optional removable panels, cable-aware motion and part replacement. Profile before adaptive quality or compression. Remote repositories and publishing require separate authorization.

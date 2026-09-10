@@ -4,30 +4,35 @@
     "author": "Codex for PC LAB",
     "source": "scripts/generate-system.mjs (original)",
     "externalAssetLicense": null,
-    "bytes": 1088444,
-    "sha256": "ae96a4bd1552566494e8bcbe7d788c2f0eeda80aa7ca1ac8405cda37344387aa",
-    "triangles": 17328,
-    "vertices": 23334,
-    "meshes": 7,
-    "materials": 7,
-    "nodes": 8,
+    "bytes": 997992,
+    "sha256": "596efb562e37e61f9f1edd02d25dfb727dbfe8b03a9a599010c16c6e9478f3ca",
+    "triangles": 15324,
+    "vertices": 21410,
+    "meshes": 6,
+    "materials": 6,
+    "nodes": 7,
     "textures": 8,
     "animations": 0,
+    "authoringCenterMeters": [
+      -0.0044250041246414185,
+      0,
+      0.01167499937582761
+    ],
     "boundsMeters": {
       "min": [
-        -0.12296237051486969,
+        -0.12232500314712524,
         -0.1429000049829483,
-        -0.01549999974668026
+        -0.014324999414384365
       ],
       "max": [
-        0.12296237051486969,
+        0.12232500314712524,
         0.1429000049829483,
-        0.01549999974668026
+        0.014324999414384365
       ],
       "size": [
-        0.24592474102973938,
+        0.2446500062942505,
         0.2858000099658966,
-        0.03099999949336052
+        0.02864999882876873
       ]
     },
     "surfaceSource": "scripts/apply-surfaces.mjs",
@@ -48,8 +53,8 @@
     "author": "Codex for PC LAB",
     "source": "scripts/generate-system.mjs (original)",
     "externalAssetLicense": null,
-    "bytes": 332488,
-    "sha256": "3810432346a1cc9ab66239d8be2d7592b0cc55c3686f8e9a59506796f3fc0f6e",
+    "bytes": 332496,
+    "sha256": "5546b306c1fd70ec88a5abfe62ad984c1f2c50364ff58f32fb546eff7f6419c5",
     "triangles": 5904,
     "vertices": 6462,
     "meshes": 7,
@@ -57,20 +62,25 @@
     "nodes": 8,
     "textures": 6,
     "animations": 0,
+    "authoringCenterMeters": [
+      0,
+      -0.001375000923871994,
+      0.0011104978621006012
+    ],
     "boundsMeters": {
       "min": [
         -0.045899998396635056,
-        -0.048513561487197876,
+        -0.045125000178813934,
         -0.037110500037670135
       ],
       "max": [
         0.045899998396635056,
-        0.048513561487197876,
+        0.045125000178813934,
         0.037110500037670135
       ],
       "size": [
         0.09179999679327011,
-        0.09702712297439575,
+        0.09025000035762787,
         0.07422100007534027
       ]
     },
@@ -99,6 +109,11 @@
     "nodes": 7,
     "textures": 6,
     "animations": 0,
+    "authoringCenterMeters": [
+      0,
+      0,
+      0.000883499626070261
+    ],
     "boundsMeters": {
       "min": [
         -0.04687200114130974,
@@ -141,6 +156,11 @@
     "nodes": 5,
     "textures": 4,
     "animations": 0,
+    "authoringCenterMeters": [
+      0,
+      0,
+      0.0008749999105930328
+    ],
     "boundsMeters": {
       "min": [
         -0.027900001034140587,
@@ -181,6 +201,11 @@
     "nodes": 6,
     "textures": 5,
     "animations": 0,
+    "authoringCenterMeters": [
+      0,
+      0,
+      0.0012499999720603228
+    ],
     "boundsMeters": {
       "min": [
         -0.03989999741315842,
@@ -222,6 +247,11 @@
     "nodes": 9,
     "textures": 7,
     "animations": 0,
+    "authoringCenterMeters": [
+      0,
+      0.007050001993775368,
+      -0.000824999064207077
+    ],
     "boundsMeters": {
       "min": [
         -0.08100000023841858,
@@ -256,30 +286,35 @@
     "author": "Codex for PC LAB",
     "source": "scripts/generate-system.mjs (original)",
     "externalAssetLicense": null,
-    "bytes": 1323768,
-    "sha256": "5d51d808a512db76385c23b91dc14291388ac7a221b21d0ded87102fb69e2212",
-    "triangles": 17256,
-    "vertices": 29612,
-    "meshes": 5,
-    "materials": 5,
-    "nodes": 6,
+    "bytes": 661416,
+    "sha256": "2a942bddc09c52262da93e750497d10704ac00192e929533e852223ed1d9e85c",
+    "triangles": 13928,
+    "vertices": 13478,
+    "meshes": 7,
+    "materials": 7,
+    "nodes": 8,
     "textures": 6,
     "animations": 0,
+    "authoringCenterMeters": [
+      0.01199999451637268,
+      -0.00887499749660492,
+      -0.008050002157688141
+    ],
     "boundsMeters": {
       "min": [
-        -0.16699999570846558,
+        -0.16850000619888306,
         -0.22762499749660492,
-        -0.11544999480247498
+        -0.12044999748468399
       ],
       "max": [
-        0.16699999570846558,
+        0.16850000619888306,
         0.22762499749660492,
-        0.11544999480247498
+        0.12044999748468399
       ],
       "size": [
-        0.33399999141693115,
+        0.3370000123977661,
         0.45524999499320984,
-        0.23089998960494995
+        0.24089999496936798
       ]
     },
     "surfaceSource": "scripts/apply-surfaces.mjs",
@@ -287,10 +322,10 @@
     "maps": [
       "brushed-orm",
       "brushed-normal",
-      "paint-orm",
-      "paint-normal",
       "polymer-orm",
-      "polymer-normal"
+      "polymer-normal",
+      "paint-orm",
+      "paint-normal"
     ]
   }
 }

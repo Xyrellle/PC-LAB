@@ -124,6 +124,7 @@ export function authorModel(name, palette) {
       nodes: root.children.length + 1,
       textures: 0,
       animations: 0,
+      authoringCenterMeters: center.toArray(),
       boundsMeters: {
         min: bounds.min.toArray(),
         max: bounds.max.toArray(),
