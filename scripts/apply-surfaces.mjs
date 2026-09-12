@@ -291,28 +291,10 @@ const summary = {
     0,
   ),
   uniqueMaps: generatedMaps.size,
-  visibleTriangles: all.reduce(
-    (n, r) =>
-      n +
-      r.triangles *
-        (r.file.includes("/ram/")
-          ? 2
-          : r.file.endsWith("/case-fan.glb")
-            ? 3
-            : 1),
-    0,
-  ),
-  visibleMeshes: all.reduce(
-    (n, r) =>
-      n +
-      r.meshes *
-        (r.file.includes("/ram/")
-          ? 2
-          : r.file.endsWith("/case-fan.glb")
-            ? 3
-            : 1),
-    0,
-  ),
+  scope:
+    "All unique authored assets, including legacy chassis and unused NVMe; not a rendered build",
+  inventoryTriangles: all.reduce((n, r) => n + r.triangles, 0),
+  inventoryMeshes: all.reduce((n, r) => n + r.meshes, 0),
   estimatedDecodedTextureBytesWithMipmaps: Math.round(
     all.reduce(
       (n, r) =>

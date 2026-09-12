@@ -314,6 +314,7 @@ for (const x of [-0.28, -0.17, -0.06, 0.06, 0.17, 0.28]) {
 }
 c.box([0.54, 0.05, 0.5], [0, -0.44, -0.08], "metal");
 fan(c, 0.83, [0, 0, 0.31]);
+fan(c, 0.83, [0, 0, -0.43], [0, Math.PI, 0]);
 for (const x of [-0.45, 0.45])
   tube(
     c,
@@ -645,6 +646,116 @@ reports.case = await k.save(
   "public/models/system/chassis.glb",
   "Original service frame corrected to conventional tower topology: tray standoffs, rear I/O and expansion openings, vented PSU shroud, front/rear fan mounts, captive SSD bracket and terminated harnesses.",
 );
+
+{
+  // MS-01 reference-informed open service enclosure. No permanent component cables.
+  const caseSpec = JSON.parse(
+    await readFile(
+      new URL("../src/data/ms01-case.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const mk = model("MS01_Service_Case");
+  const rear = -1.48,
+    front = 2.26,
+    back = -1.12,
+    side = 1.12,
+    roof = 2.17,
+    floor = -2.17;
+  // Thin folded steel frame; panoramic corner stays open.
+  for (const y of [roof, floor])
+    for (const z of [back, side])
+      mk.box(
+        [front - rear, 0.085, 0.085],
+        [(front + rear) / 2, y, z],
+        "housing",
+      );
+  for (const x of [rear, front])
+    for (const y of [roof, floor])
+      mk.box([0.09, 0.085, side - back], [x, y, 0], "housing");
+  for (const z of [back, side])
+    mk.box([0.075, roof - floor, 0.075], [rear, 0, z], "housing");
+  mk.box([0.1, roof - floor, 0.1], [front, 0, back], "housing");
+  // Bottom skirt, service opening and rubber feet.
+  mk.box(
+    [front - rear, 0.22, 0.06],
+    [(front + rear) / 2, -2.1, side],
+    "housing",
+  );
+  mk.box([0.06, 0.4, side - back], [front, -1.99, 0], "housing");
+  mk.box(
+    [front - rear, 0.04, side - back],
+    [(front + rear) / 2, floor, 0],
+    "housing",
+  );
+  for (const x of [rear + 0.2, front - 0.2])
+    for (const z of [-0.88, 0.88])
+      cylinder(mk, 0.13, 0.13, [x, -2.27, z], "rubber", [0, 0, 0], 16);
+  // Tray with cable openings and a CPU backplate access opening.
+  plate(mk, 2.72, 3.02, 0.025, [-0.12, 0.38, back], "housing", [
+    [0, 0.55, 0.43],
+    [1.1, 0.8, 0.13],
+    [1.1, 0.1, 0.13],
+    [1.1, -0.6, 0.13],
+  ]);
+  for (const x of [-1.23, 0.95])
+    for (const y of [-0.85, 0.4, 1.65])
+      cylinder(mk, 0.035, 0.11, [x, y, -1.055], "contacts");
+  // Rear I/O perimeter. The center is an actual opening.
+  for (const y of [0.23, 1.21])
+    mk.box([0.055, 0.035, 0.46], [rear, y, -0.84], "metal");
+  for (const z of [-1.08, -0.6])
+    mk.box([0.055, 0.98, 0.035], [rear, 0.72, z], "housing");
+  for (let i = 0; i < 5; i++)
+    mk.box([0.055, 0.025, 1.4], [rear, -0.16 - i * 0.205, -0.3], "metal");
+  mk.box([0.075, 1.03, 0.08], [rear, -0.57, 0.45], "housing");
+  // Vented lower shroud, PSU vent opening and paired captive SATA brackets.
+  for (let x = rear; x < front; x += 0.11)
+    mk.box([0.065, 0.035, 2.1], [x, -1.14, 0], "housing");
+  mk.box(
+    [front - rear, 0.6, 0.025],
+    [(front + rear) / 2, -1.48, 1.08],
+    "housing",
+  );
+  // Access window in the service skirt is represented by shorter cover strips.
+  mk.box([1.58, 0.07, 0.035], [-0.54, -1.18, 1.09], "metal");
+  for (const id of ["ssd-1", "ssd-2"]) {
+    const { position: p } = caseSpec.anchors.find((a) => a.id === id);
+    mk.box([0.64, 0.82, 0.024], [p[0], p[1], p[2] - 0.09], "housing");
+    for (const dx of [-0.315, 0.315])
+      mk.box([0.025, 0.83, 0.16], [p[0] + dx, p[1], p[2] - 0.03], "metal");
+    mk.box([0.64, 0.025, 0.2], [p[0], p[1] - 0.415, p[2] - 0.04], "housing");
+  }
+  // Cooling brackets follow the exact same local anchor data used at runtime.
+  for (const a of caseSpec.anchors.filter((a) => a.type === "fan")) {
+    const proxy = {
+      add: (g, mat, p = [0, 0, 0]) => {
+        g.translate(...p);
+        mk.add(g, mat, a.position, a.rotation);
+      },
+    };
+    proxy.box = (size, p, mat) => proxy.add(new T.BoxGeometry(...size), mat, p);
+    plate(proxy, 1.035, 1.035, 0.025, [0, 0, -0.09], "housing", [
+      [0, 0, 0.435],
+    ]);
+    for (const x of [-0.415, 0.415])
+      for (const y of [-0.415, 0.415]) screw(proxy, x, y, -0.07, 0.025);
+  }
+  // Side bank support rails and top perforation-like slats, clear of mounting holes.
+  for (const x of [1.08, 2.17])
+    mk.box([0.04, 2.3, 0.045], [x, 0.7, -0.98], "metal");
+  for (const z of [-0.78, 0.78])
+    for (let x = rear + 0.08; x < front - 0.05; x += 0.095)
+      mk.box([0.032, 0.025, 0.53], [x, roof, z], "housing");
+  // Lower front controls; neutral material, no third-party labels or logo.
+  for (let i = 0; i < 2; i++)
+    mk.box([0.09, 0.028, 0.018], [0.9 + i * 0.24, -2.02, side + 0.028], "dark");
+  cylinder(mk, 0.03, 0.013, [1.47, -2.02, side + 0.033], "metal");
+  reports.ms01 = await mk.save(
+    "public/models/cases/ms01.glb",
+    "Original MS-01-style open enclosure. Approximate proportions, side/top/rear cooling anchors and two illustrative captive SATA trays; no product dimensional certification.",
+  );
+}
 
 await writeFile(
   new URL("../docs/system-asset-report.json", import.meta.url),

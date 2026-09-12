@@ -1,12 +1,27 @@
 import { Component, Suspense, useEffect, useMemo, useRef } from "react";
 import type { ComponentRef, ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer, OrbitControls } from "@react-three/drei";
-import { Vector3 } from "three";
-import { catalog, findComponent } from "../../data/catalog";
+import {
+  Environment,
+  Html,
+  Lightformer,
+  OrbitControls,
+} from "@react-three/drei";
+import { Group, Vector3 } from "three";
+import type { PCComponent, Vec3 } from "../../types/pc";
 import { PartEntity } from "./PartEntity";
 
+type Marker = {
+  key: string;
+  label: string;
+  allowed: boolean;
+  position: Vec3;
+  exploded: Vec3;
+};
 type Props = {
+  parts: PCComponent[];
+  markers: Marker[];
+  onMount: (key: string) => void;
   explosion: number;
   selectedId: string | null;
   focusToken: number;
@@ -15,8 +30,44 @@ type Props = {
   showLabels: boolean;
   onSelect: (id: string | null) => void;
 };
+function MountMarker({
+  marker,
+  factor,
+  onMount,
+}: {
+  marker: Marker;
+  factor: { current: number };
+  onMount: (key: string) => void;
+}) {
+  const group = useRef<Group>(null);
+  useFrame(() => {
+    if (group.current)
+      group.current.position.set(
+        ...(marker.position.map(
+          (v, i) => v + (marker.exploded[i] - v) * factor.current,
+        ) as Vec3),
+      );
+  });
+  return (
+    <group ref={group} position={marker.position}>
+      <Html center zIndexRange={[20, 0]}>
+        <button
+          className={"mount-marker " + (marker.allowed ? "" : "occupied")}
+          disabled={!marker.allowed}
+          onClick={() => onMount(marker.key)}
+          aria-label={"Install at " + marker.label}
+        >
+          {marker.allowed ? "＋" : "●"} {marker.label}
+        </button>
+      </Html>
+    </group>
+  );
+}
 const home = new Vector3(3.3, 2.0, 6.5);
 function Scene({
+  parts,
+  markers,
+  onMount,
   explosion,
   selectedId,
   focusToken,
@@ -53,7 +104,7 @@ function Scene({
       Math.abs(diff) < 0.0005 ? explosion : factor.current + diff * alpha;
     if (factor.current !== explosion) invalidate();
     if (!controls.current || !focusing.current) return;
-    const part = findComponent(selectedId);
+    const part = parts.find((p) => p.id === selectedId);
     if (part) {
       desired.target
         .set(...part.assembled.position)
@@ -128,7 +179,7 @@ function Scene({
           scale={[3, 6, 1]}
         />
       </Environment>
-      {catalog.map((part) => (
+      {parts.map((part) => (
         <PartEntity
           key={part.id}
           part={part}
@@ -139,10 +190,13 @@ function Scene({
             (selectedId === part.id ||
               (!selectedId &&
                 explosion > 0.95 &&
-                ["motherboard", "cooler", "gpu", "psu"].includes(part.id)))
+                ["board", "cooler", "gpu", "psu"].includes(part.kind)))
           }
           onSelect={onSelect}
         />
+      ))}
+      {markers.map((m) => (
+        <MountMarker key={m.key} marker={m} factor={factor} onMount={onMount} />
       ))}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}

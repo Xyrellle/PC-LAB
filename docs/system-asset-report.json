@@ -53,10 +53,10 @@
     "author": "Codex for PC LAB",
     "source": "scripts/generate-system.mjs (original)",
     "externalAssetLicense": null,
-    "bytes": 332496,
-    "sha256": "5546b306c1fd70ec88a5abfe62ad984c1f2c50364ff58f32fb546eff7f6419c5",
-    "triangles": 5904,
-    "vertices": 6462,
+    "bytes": 500492,
+    "sha256": "3d17f3a2b9b668d2df0bcacea52da005c86352a858e3227a24151150f8de3bb7",
+    "triangles": 8980,
+    "vertices": 10200,
     "meshes": 7,
     "materials": 7,
     "nodes": 8,
@@ -65,23 +65,23 @@
     "authoringCenterMeters": [
       0,
       -0.001375000923871994,
-      0.0011104978621006012
+      -0.006000002846121788
     ],
     "boundsMeters": {
       "min": [
         -0.045899998396635056,
         -0.045125000178813934,
-        -0.037110500037670135
+        -0.044220998883247375
       ],
       "max": [
         0.045899998396635056,
         0.045125000178813934,
-        0.037110500037670135
+        0.044220998883247375
       ],
       "size": [
         0.09179999679327011,
         0.09025000035762787,
-        0.07422100007534027
+        0.08844199776649475
       ]
     },
     "surfaceSource": "scripts/apply-surfaces.mjs",
@@ -315,6 +315,53 @@
         0.3370000123977661,
         0.45524999499320984,
         0.24089999496936798
+      ]
+    },
+    "surfaceSource": "scripts/apply-surfaces.mjs",
+    "embeddedTextureBytes": 27025,
+    "maps": [
+      "brushed-orm",
+      "brushed-normal",
+      "polymer-orm",
+      "polymer-normal",
+      "paint-orm",
+      "paint-normal"
+    ]
+  },
+  "ms01": {
+    "file": "public/models/cases/ms01.glb",
+    "author": "Codex for PC LAB",
+    "source": "scripts/generate-system.mjs (original)",
+    "externalAssetLicense": null,
+    "bytes": 519456,
+    "sha256": "ec9a71f64abc64a0c6e17b89c93ace6f66fe5d6ab223793fc0edd9b75ee1799d",
+    "triangles": 6188,
+    "vertices": 11166,
+    "meshes": 5,
+    "materials": 5,
+    "nodes": 6,
+    "textures": 6,
+    "animations": 0,
+    "authoringCenterMeters": [
+      0.03924999386072159,
+      -0.006124995648860931,
+      -0.00037499889731407166
+    ],
+    "boundsMeters": {
+      "min": [
+        -0.19174998998641968,
+        -0.22737500071525574,
+        -0.11662499606609344
+      ],
+      "max": [
+        0.19174998998641968,
+        0.22737500071525574,
+        0.11662499606609344
+      ],
+      "size": [
+        0.38349997997283936,
+        0.4547500014305115,
+        0.2332499921321869
       ]
     },
     "surfaceSource": "scripts/apply-surfaces.mjs",

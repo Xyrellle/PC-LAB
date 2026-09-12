@@ -4,7 +4,13 @@ export default function Inspector({
   part,
   onClear,
   onFocus,
+  count,
+  onRemove,
+  removeCount,
 }: {
+  count: number;
+  onRemove?: () => void;
+  removeCount: number;
   part: PCComponent | undefined;
   onClear: () => void;
   onFocus: () => void;
@@ -50,22 +56,31 @@ export default function Inspector({
             ◎ <span>Focus component</span>
             <span>↗</span>
           </button>
+          {onRemove && (
+            <button className="remove-button" onClick={onRemove}>
+              {removeCount > 1
+                ? "Remove with " + (removeCount - 1) + " attached parts"
+                : "Remove component"}
+            </button>
+          )}
           <p className="fine-print">
-            Concept geometry and illustrative specifications. No commercial part
-            is represented.
+            Product identity follows supplied specifications. Original
+            illustrative models may differ in shape, finish and dimensions.
+            Physical clearances remain unverified.
           </p>
         </>
       ) : (
         <>
           <div className="panel-heading">SYSTEM OVERVIEW</div>
           <div className="overview-symbol">◎</div>
-          <h2>Explore the hardware.</h2>
+          <h2>Your case. Your build.</h2>
           <p>
-            Select a part in the scene or component list to see what it does.
+            Add components using the sidebar. Select installed hardware to
+            inspect, focus or remove it.
           </p>
           <div className="overview-stat">
-            <strong>13</strong>
-            <span>individual components</span>
+            <strong>{count}</strong>
+            <span>installed components</span>
           </div>
           <div className="mini-instructions">
             <span>01</span> Separate the assembly.

@@ -1,6 +1,6 @@
 # PC LAB model contract
 
-## Current inventory
+## Legacy inventory (before the case-first migration)
 
 All 13 catalog entities use 10 original GLBs. GPU, RAM and SATA SSD retain category folders; seven additional files live under public/models/system. The RAM URL is shared by ram-a/ram-b and case-fan.glb by all three fan IDs. Exact metrics/bounds/checksums are recorded in gpu-asset-report.json, ram-ssd-asset-report.json and system-asset-report.json.
 
@@ -47,3 +47,13 @@ assembly-layout.json defines front +X, rear -X, up +Y, open side +Z and the case
 The generation reports now retain authoringCenterMeters. pnpm asset:surface writes compact asset-datums.json (scene-unit centers/bounds) for the runtime catalog. After geometry or layout changes regenerate before preview/build. This preserves centered GLBs, identity asset roots, scale 10 and zero asset offsets while accurately locating sockets/contact surfaces. Catalog bounds are measured, rounded outward and used in the part's local frame. Labels compensate for fixed installation rotation to remain above the component.
 
 The motherboard PCB color/AO projection is tied to authored board coordinates so removing decorative cable geometry cannot move the silkscreen. New case holes, front/rear mounts and PSU/storage brackets share layout datums. Harness endpoints represent connected assembly and unplugged explosion; no physics is implied. Current mechanical checkpoint: 3,343,824 GLB bytes, 62,496 visible hardware triangles and 76 material meshes. Existing 13 maps and estimated 9 MiB texture memory remain.
+
+## Case-first contract (current)
+
+Active runtime assets are selected through ComponentDefinition and CaseDefinition, not the legacy fixed catalog above. MS-01 uses public/models/cases/ms01.glb. The new case and its runtime fan/storage anchors share ms01-case.json. Its coordinates are illustrative scene units; asset bounds must never be presented as verified commercial product dimensions.
+
+Anchors now use their owner's authored coordinate frame with full parent rotation composition. A component-specific mounting adjustment locates the authored mesh origin from its mount. Only after composition does resolveBuild add the rotated measured authoring center. This supersedes the old case-axis-only runtime convention. Continue exporting centered meter GLBs with identity roots, scale 10 and zero asset offsets. PartEntity still interpolates independent resolved endpoints; scene nodes are not physically reparented.
+
+The original cooler contains two fans in one asset. The empty MS-01 case excludes permanent component harnesses. Product IDs and visual model IDs remain distinct: named products can use original generic representations when clearly labeled. Do not add slots merely because a generic proxy has decorative slot geometry. B450MHP has no logical M.2 anchor.
+
+Current preset: 8 unique GLBs, 3,088,692 bytes, 46,972 triangles, 50 material meshes. With six manually placed case fans and the second DIMM: 9 unique GLBs, 3,293,768 bytes, 66,636 triangles, 91 material meshes. Legacy original chassis and NVMe remain archived/reusable but are absent from the preset. See BUILD_ARCHITECTURE.md for ownership, preset inventory and evidence confidence.

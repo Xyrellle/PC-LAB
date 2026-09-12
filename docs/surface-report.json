@@ -4,14 +4,15 @@
     "visibleTriangles": 67828,
     "visibleMeshes": 65
   },
-  "bytes": 3343824,
-  "embeddedTextureBytes": 262468,
+  "bytes": 4031276,
+  "embeddedTextureBytes": 289493,
   "uniqueMapBytes": 44973,
   "uniqueMaps": 13,
-  "visibleTriangles": 62496,
-  "visibleMeshes": 76,
-  "estimatedDecodedTextureBytesWithMipmaps": 9437184,
+  "estimatedDecodedTextureBytesWithMipmaps": 9961472,
   "geometryChanged": true,
   "materialCountChanged": true,
-  "source": "Original generated PNG maps and PBR values; no external assets"
+  "source": "Original generated PNG maps and PBR values; no external assets",
+  "scope": "All unique authored assets, including legacy chassis and unused NVMe; not a rendered build",
+  "inventoryTriangles": 64400,
+  "inventoryMeshes": 64
 }

@@ -1,19 +1,26 @@
 # Roadmap
 
-## NOW — completed mechanical layout correction
+## NOW — case-first modular builder delivered
 
-- Conventional case axes, motherboard tray/standoffs, rear I/O and expansion openings.
-- CPU/cooler contact, separate seated DIMMs and motherboard-mounted NVMe.
-- Horizontal PCIe GPU; removed vertical display support/riser.
-- Bottom/rear PSU bay, vented shroud, captive SSD bracket, attached front/rear fan mounts.
-- Terminated power/data/front-panel harnesses and matching routing openings.
-- Shared conceptual anchors and continuous mechanically directed explosion.
-- Existing original geometry detail, surface maps and interactions preserved.
+- Data-driven selected case as physical root, component-owned sockets/slots and rotated-parent transform composition.
+- Original MS-01-style open case and reusable asset/mount adjustments.
+- Install/remove, occupancy, deterministic mount compatibility, location choices and temporary 3D markers.
+- Empty first case and founder-confirmed My Current PC presets; six fans remain truthfully unresolved.
+- Existing explorer, detailed materials, selection, focus, labels, orbit and continuous explosion preserved.
+- Targeted logic/asset validation and local build; documented local checkpoint.
 
-## NEXT — only on a separate request
+## NEXT — only after a separate request
 
-Close-up mounting tolerances, connector latches and improved marking UV placement. Consider an explicit unplugging/fastener sequence if a step-by-step assembly lesson is desired. Do not automatically begin it.
+Verify exact MS-01 case and mount measurements, top fan size, factory storage positions, component clearances and the founder's six case-fan positions/sizes. Refine the case model and mount definitions together. This is the highest-value next phase: it turns an explicitly illustrative layout into a measured assembly.
 
-## LATER
+## LATER — not started
 
-Optional removable panels, cable-aware motion and part replacement. Profile before adaptive quality or compression. Remote repositories and publishing require separate authorization.
+1. Additional real cases with independently authored mounting maps.
+2. More accurate unbranded/product hardware models, especially the triple-fan GPU and BIOSTAR motherboard.
+3. Richer verified compatibility and shared radiator/fan-region occupancy.
+4. Drag/snap placement and step-by-step assembly lessons.
+5. Connections, cable routing and signal-flow learning.
+6. Save builds.
+7. Publication only with separate explicit authorization.
+
+No backend, login, pricing, shopping, peripherals, RGB controls, cable physics or publication is included in the current scope.

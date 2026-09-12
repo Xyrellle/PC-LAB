@@ -1,0 +1,150 @@
+{
+  "id": "ms01",
+  "name": "MS-01 style · PC LAB",
+  "category": "Micro-ATX panoramic tower",
+  "dimensions": {
+    "millimeters": null,
+    "confidence": "Unknown; scene proportions are illustrative"
+  },
+  "motherboardSupport": ["Micro-ATX", "Mini-ITX"],
+  "clearances": {
+    "gpuLengthMm": null,
+    "coolerHeightMm": null,
+    "psuLengthMm": null
+  },
+  "assetPath": "/models/cases/ms01.glb",
+  "anchors": [
+    {
+      "id": "board",
+      "label": "Motherboard tray",
+      "type": "board",
+      "position": [-0.18, 0.38, -0.99],
+      "rotation": [0, 0, 0],
+      "withdraw": [0, 0, 0.65],
+      "formats": ["Micro-ATX", "Mini-ITX"]
+    },
+    {
+      "id": "psu",
+      "label": "Lower rear PSU bay",
+      "type": "psu",
+      "position": [-0.55, -1.75, 0],
+      "rotation": [0, -1.5707963267948966, 0],
+      "withdraw": [-2.1, 0, 0],
+      "formats": ["ATX"]
+    },
+    {
+      "id": "ssd-1",
+      "label": "SATA tray 1",
+      "type": "sata",
+      "position": [1.02, -1.63, 0.55],
+      "rotation": [0, 0, 0],
+      "withdraw": [0, 0, 1.65],
+      "formats": ["2.5-inch"],
+      "confidence": "Illustrative bracket; factory mount position unverified"
+    },
+    {
+      "id": "ssd-2",
+      "label": "SATA tray 2",
+      "type": "sata",
+      "position": [1.75, -1.63, 0.55],
+      "rotation": [0, 0, 0],
+      "withdraw": [0, 0, 2.15],
+      "formats": ["2.5-inch"],
+      "confidence": "Illustrative bracket; factory mount position unverified"
+    },
+    {
+      "id": "rear-120",
+      "label": "Rear · 120 mm",
+      "type": "fan",
+      "position": [-1.4, 1.3, 0.23],
+      "rotation": [0, 1.5707963267948966, 0],
+      "withdraw": [-1.25, 0, 0],
+      "formats": ["120"],
+      "confidence": "120 mm ×1 shown in supplied diagram"
+    },
+    {
+      "id": "top-1",
+      "label": "Top · 1",
+      "type": "fan",
+      "position": [-0.94, 2.05, 0],
+      "rotation": [-1.5707963267948966, 0, 0],
+      "withdraw": [0, 1.15, 0],
+      "formats": ["120"],
+      "confidence": "Three positions shown; 120 mm size is an illustrative assumption"
+    },
+    {
+      "id": "top-2",
+      "label": "Top · 2",
+      "type": "fan",
+      "position": [0.18000000000000016, 2.05, 0],
+      "rotation": [-1.5707963267948966, 0, 0],
+      "withdraw": [0, 1.42, 0],
+      "formats": ["120"],
+      "confidence": "Three positions shown; 120 mm size is an illustrative assumption"
+    },
+    {
+      "id": "top-3",
+      "label": "Top · 3",
+      "type": "fan",
+      "position": [1.3000000000000003, 2.05, 0],
+      "rotation": [-1.5707963267948966, 0, 0],
+      "withdraw": [0, 1.69, 0],
+      "formats": ["120"],
+      "confidence": "Three positions shown; 120 mm size is an illustrative assumption"
+    },
+    {
+      "id": "side-1",
+      "label": "Side · 1 · 120 mm",
+      "type": "fan",
+      "position": [1.62, 1.25, -0.9],
+      "rotation": [0, 0, 0],
+      "withdraw": [0.6, 0, 1.25],
+      "formats": ["120"],
+      "confidence": "Two 120 mm positions shown in supplied diagram"
+    },
+    {
+      "id": "side-2",
+      "label": "Side · 2 · 120 mm",
+      "type": "fan",
+      "position": [1.62, 0.1499999999999999, -0.9],
+      "rotation": [0, 0, 0],
+      "withdraw": [0.6, 0, 1.75],
+      "formats": ["120"],
+      "confidence": "Two 120 mm positions shown in supplied diagram"
+    },
+    {
+      "id": "side-radiator",
+      "label": "Side radiator region · future",
+      "type": "radiator",
+      "position": [1.62, 0.7, -0.9],
+      "rotation": [0, 0, 0],
+      "withdraw": [0, 0, 1],
+      "formats": ["240"],
+      "relatedAnchors": ["side-1", "side-2"],
+      "confidence": "240 designation in reference; exact clearance unverified"
+    },
+    {
+      "id": "expansion",
+      "label": "Rear expansion region",
+      "type": "expansion",
+      "position": [-1.46, -0.37, -0.25],
+      "rotation": [0, 1.5707963267948966, 0],
+      "withdraw": [0, 0, 0],
+      "formats": ["PCIe x16"]
+    },
+    {
+      "id": "routing",
+      "label": "Behind-tray cable channel",
+      "type": "routing",
+      "position": [1, 0.5, -1.16],
+      "rotation": [0, 0, 0],
+      "withdraw": [0, 0, 0],
+      "formats": []
+    }
+  ],
+  "metadata": {
+    "reference": "Founder-supplied MS-01 images and Shopee listing",
+    "model": "Original unbranded service-side representation; glass omitted for access",
+    "notes": "Exact dimensions, top fan sizes and factory drive brackets require measurement. Mount eligibility is illustrative, not a purchase fit guarantee."
+  }
+}

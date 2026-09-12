@@ -1261,3 +1261,167 @@ footer {
     text-align: left;
   }
 }
+
+/* Case-first controls retain the existing technical workspace. */
+.builder-sidebar {
+  overflow-y: auto;
+  min-height: 0;
+}
+.builder-setup {
+  padding: 0 14px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.builder-setup select {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 9px 6px;
+  background: #182620;
+  color: #dcebe3;
+  border: 1px solid #3a5144;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 12px;
+}
+.preset-buttons,
+.builder-tabs {
+  display: flex;
+  gap: 6px;
+}
+.preset-buttons button,
+.builder-tabs button {
+  flex: 1;
+  font-size: 12px;
+  padding: 9px 5px;
+}
+.builder-tabs {
+  padding: 12px;
+}
+.build-status,
+.builder-note {
+  font-size: 11px;
+  color: #97b3a6;
+  line-height: 1.5;
+}
+.builder-note {
+  padding: 8px 18px;
+}
+.builder-sidebar .part-copy strong {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.builder-sidebar .part-copy small {
+  font-size: 10px;
+  line-height: 1.5;
+}
+.available {
+  color: #7dda9a !important;
+}
+.unavailable {
+  color: #a5988a !important;
+}
+.inventory {
+  padding: 12px 15px;
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+}
+.inventory p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #9cafa5;
+}
+.inventory button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 7px;
+  padding: 8px;
+  font-size: 11px;
+}
+.inventory small {
+  display: block;
+  margin-top: 4px;
+  color: #9cb0a4;
+  line-height: 1.4;
+}
+.mount-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 20px 0;
+}
+.mount-choices button {
+  text-align: left;
+  padding: 12px;
+}
+.mount-choices strong {
+  display: block;
+  font-size: 13px;
+}
+.mount-choices small {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #97b3a6;
+}
+.available-mount {
+  border-color: #397451;
+  background: #162e22;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.mount-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 11px;
+  color: #94a49d;
+}
+.mount-marker {
+  background: #153e29ee;
+  color: #baffd1;
+  border: 1px solid #56d385;
+  padding: 7px 9px;
+  font-size: 11px;
+  white-space: nowrap;
+  box-shadow: 0 2px 12px #0008;
+}
+.mount-marker.occupied {
+  background: #252c29;
+  color: #acb1ad;
+  border-color: #788078;
+}
+.remove-button {
+  width: 100%;
+  margin-top: 12px;
+  color: #dec1ad;
+  background: #2b251f;
+  border-color: #54483c;
+  font-size: 12px;
+}
+@media (min-width: 1051px) {
+  .builder-sidebar {
+    max-height: calc(100dvh - 110px);
+  }
+  .inspector {
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+  }
+}
+/* One sidebar scroll area keeps installed parts visible above unresolved inventory. */
+.builder-sidebar > * {
+  flex-shrink: 0;
+}
+.builder-sidebar .component-list {
+  flex: none;
+  overflow: visible;
+  max-height: none;
+}
+.builder-sidebar,
+.inspector {
+  scrollbar-width: thin;
+  scrollbar-color: #40594c transparent;
+}

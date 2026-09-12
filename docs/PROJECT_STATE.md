@@ -1,43 +1,37 @@
 # PC LAB project state
 
-## Current checkpoint — mechanical layout correction, September 10, 2026
+## Current checkpoint — case-first modular builder, September 12, 2026
 
-Continued from approved 6eabd4a using the supplied real desktop photo as a physical layout reference only. No brands, commercial geometry or cosmetic design copied. Conventional tower topology now takes priority over display-style positioning. Local only; no remote, push, PR, deployment or publication.
+Continues local baseline a1ae63a. The active application now resolves installed hardware from a selected case and parent-owned mounts. Existing dark technical UI, original assets/materials, loader/cache/fallback, selection, focus, labels, orbit and continuous explosion are retained. Local only.
 
-## Installed relationships
+## Delivered behavior
 
-Case axes: front +X, rear -X, up +Y, open service side +Z. The motherboard tray is at Z=-1.10, with the PCB at Z=-0.99 on six standoffs. Rear-facing I/O apertures align with a rear surround; expansion-slot rails now occupy the rear YZ plane. Front intake plates attach to structural rails; the upper rear exhaust plate has a cradle tied to the roof and rear upright.
+- Original MS-01-style service enclosure with tray/standoffs, rear expansion/I/O frame, lower PSU/shroud, top/rear/side cooling mounts, routing apertures and two captive SATA trays.
+- Case library and separate component, anchor, installation, build and preset definitions. Proper orientation composition supports future differently arranged cases.
+- Add parts through sidebar and inspector/3D mount choices; occupied and incompatible mounts disabled. RAM, drives and fans support independent slot/location choice.
+- Removal frees occupancy and removes dependent descendants; the action names attached-part removal. Case-owned parts survive motherboard removal.
+- Default Empty first case and reusable My Current PC preset. Presets are validated through the installation API.
+- My Current PC: Ryzen 7 PRO 4750G, BIOSTAR B450MHP, one 16GB TEAMGROUP DDR4 module, ASRock RX 9060 XT Steel Legend 16GB identity, Segotep GM750W, Kingston 128GB + Fanxiang 1TB SATA SSDs and dual-fan tower cooler. No M.2 anchor/NVMe installation and no external peripherals.
+- Six current case fans remain unresolved inventory, including two confirmed Prism 9 Pro 120mm. Four fan sizes and all six positions are unconfirmed. Manual placement is explicitly a custom layout. Cooler fans do not occupy case mounts.
 
-CPU sits on the socket contact plane. The retained tower cooler is rotated so its cold plate contacts the CPU and its fan faces the front intake direction. Heatpipe bends remain above the contact face. Separate RAM IDs seat their contact edges in the two DIMM slots. NVMe lies parallel to the PCB on a modeled M.2 socket/standoff between CPU and PCIe.
+## Provenance and physical confidence
 
-GPU is installed horizontally, fans down, bracket toward the rear, length toward the front, edge contacts in the primary PCIe slot. The detailed GPU remains; its connector edge and auxiliary socket were corrected to the appropriate sides. The obsolete vertical support shelf and riser were removed.
+All GLBs/maps are original PC LAB work. One new MS-01-style case GLB; the existing cooler now includes its second fan. Other original hardware remains reused. Product names/specifications follow founder input; the retained GPU is visibly a generic dual-fan proxy, not an exact triple-fan ASRock model. Board artwork/detail remains generic, while its logical slot availability follows BIOSTAR input. No external model/code dependency or asset import; OPEN_SOURCE_ATTRIBUTION.md remains unchanged.
 
-PSU mounts bottom/rear on rails beneath a vented shroud, with its grille facing the shroud opening and modular ports facing the internal routing area. SATA SSD sits in a captive lower-front bracket attached to the floor. Original fan, PSU, CPU, NVMe, RAM and SSD GLBs remain byte-identical to 6eabd4a.
+Reference diagram supports rear 120mm ×1 and side 120mm ×2, plus three top positions. Top 120mm size and scene coordinates are illustrative assumptions. Overall dimensions, exact mount measurements, clearances and factory SATA bracket positions remain unknown/unverified. See BUILD_ARCHITECTURE.md for the reference link and evidence boundaries. Empty case excludes permanent disconnected cables; glass is omitted for service access.
 
-## Anchors and explosion
+## Cost
 
-assembly-layout.json is the shared case-axis anchor specification used by the chassis authoring script and catalog. mounts.ts resolves parent translations and installation rotations; it does not reparent scene nodes. asset-datums.json is regenerated with measured authoring-center corrections and dimensions, so centered GLBs land on physical datums rather than guessed bounding centers. Parent datums (case, motherboard, CPU socket) remain unrotated; child orientations are specified in case axes.
-
-CPU, cooler, RAM, GPU and NVMe withdraw outward from the board, inheriting its smaller tray withdrawal. Different outward distances expose the stack. Front fans separate forward, rear fan backward, PSU slides rearward, and SSD separates from its bracket toward the service side. Installation orientations remain fixed at both endpoints. The existing continuous damped interpolation engine is unchanged.
-
-Default camera shows the installed tower from the front/open-side quarter. The exploded overview moves toward the rear/open-side quarter to expose the withdrawn PSU. Labels remain above rotated parts; highlight boxes rotate with their assets. Selection, inspector, focus, reset, loader/cache and procedural fallback remain intact.
-
-## Cabling
-
-Chassis-owned lightweight bundles originate at the PSU's modeled modular sockets and terminate at board 24-pin, EPS and GPU auxiliary plugs. SATA power/data reach the SSD and board SATA header. A front I/O lead runs from the top/front control block to the board header. Routing openings match behind-tray transitions. Cable curves use restrained tangents to avoid excessive overshoot. Harnesses remain with the chassis and are displayed unplugged during explosion; there is no cable physics or live endpoint attachment.
-
-## Cost and provenance
-
-All 13 entities still use 10 original GLBs. Only four GLB files changed: chassis, motherboard, GPU and cooler. All 13 original surface maps remain unchanged. Payload is 3,343,824 bytes (3.34 MB), versus 4,096,588 at 6eabd4a. Visible hardware is 62,496 triangles across 76 material meshes. Removed display mounts/decorative routing and revised chassis perforations offset new mounting geometry. Estimated decoded textures remain 9 MiB including mipmaps; no FPS or mobile benchmark claimed. No new external assets or dependencies.
+Current preset: 8 unique GLBs / 3,088,692 bytes; 46,972 hardware triangles and 50 material meshes, including both SATA drive instances. A custom scene with six case fans and both DIMMs: 9 unique GLBs / 3,293,768 bytes; 66,636 triangles and 91 material meshes. Asset-budget check covers that populated scene. These are geometry/material counts, not measured FPS or total frame draw calls. Existing demand rendering, capped DPR, shared resource cache and 13 original surface maps remain. Archived legacy models are not downloaded by the active preset.
 
 ## Validation
 
-Typecheck, targeted lint and production build passed. Nineteen relevant catalog/asset/transform/mount tests passed. New checks cover socket/cold-plate contact, RAM and M.2 seating, horizontal GPU and fan normals, rear bracket alignment, centered-asset placement and selected major-part AABB clearances at 0/25/50/75/100%. These are targeted coarse checks, not a complete triangle-level collision simulation. Affected geometry/anchor checks were repeated only after final corrections.
+Eight targeted builder tests passed: parent-dependent anchors, occupancy, invalid/stale installation rejection, cascade removal, fan inventory, exact preset membership, different-case/rotated-parent transforms, GPU orientation, inherited explosion and known-clearance handling. The asset test was migrated to a modular scene with all six fan positions and two DIMMs; all nine unique assets fit selection bounds and the chosen budget. Embedded PNG/UV structure and centered GLB geometry are checked through the retained helper.
 
-Browser: assembled and exploded visuals inspected, PSU and GPU focus checked, direct GPU mesh picking synchronized to sidebar/inspector, partial slider and separate RAM selection checked. No observed interaction regression; final browser console contained no warnings or errors. Fallback logic was not changed or failure-injected again.
+Typecheck, targeted lint and production build passed. Browser smoke covered empty enclosure, motherboard installation by 3D marker, CPU, second-DIMM selection, horizontal GPU, PSU, second SATA tray and side fan installation; the occupied fan location became disabled. My Current PC exposed eight installed parts plus six unresolved fans. Final assembled and exploded preset views were visually inspected, including separated SATA drives and the dual-fan cooler. Direct GPU mesh picking synchronized the sidebar and inspector; its focus action and highlight were visually checked. No interaction regression was observed. The loader/fallback implementation was retained; failure injection was not repeated.
 
-## Reproduce / remaining compromises
+## Working and next step
 
-Run pnpm asset:surface after changing layout or authored geometry; it regenerates the GLBs, center datums and reports while preserving the surface workflow. Start the local preview with pnpm dev. One local checkpoint follows 6eabd4a; consult git log -1 for its hash. Command-scoped commit identity only.
+Run pnpm dev for local preview and pnpm asset:surface to regenerate original geometry/materials and measured asset datums. Build state is in memory; reload intentionally starts empty. One coherent local checkpoint follows a1ae63a; obtain its hash with git log -1. No remote was added, no push/PR/deployment/publication was performed.
 
-This is an illustrative ATX-style service chassis, not a dimension-certified commercial enclosure. Mounting hardware and cable plugs are simplified; cables disconnect visually in exploded mode; not every small fastener is independently animated. Some seated hardware is naturally occluded. No exact screw threads, latch operation or exhaustive swept-volume collision solver. Existing planar marking limitations remain. Do not begin another phase automatically.
+Highest-value next phase: verify MS-01 measurements and founder fan positions, then refine the case and exact hardware proxies around those verified datums. Do not start automatically. See ROADMAP.md.
