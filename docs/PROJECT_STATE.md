@@ -1,8 +1,10 @@
 # PC LAB project state
 
+**Status: PAUSED — in development.** Application checkpoint: `ca862ff`. Private GitHub repository preservation is authorized; publication preparation changes documentation only. No deployment, release or further development is authorized by this publication task.
+
 ## Current checkpoint — case-first modular builder, September 12, 2026
 
-Continues local baseline a1ae63a. The active application now resolves installed hardware from a selected case and parent-owned mounts. Existing dark technical UI, original assets/materials, loader/cache/fallback, selection, focus, labels, orbit and continuous explosion are retained. Local only.
+Continues local baseline a1ae63a. The active application now resolves installed hardware from a selected case and parent-owned mounts. Existing dark technical UI, original assets/materials, loader/cache/fallback, selection, focus, labels, orbit and continuous explosion are retained. The application runs locally.
 
 ## Delivered behavior
 
@@ -32,6 +34,6 @@ Typecheck, targeted lint and production build passed. Browser smoke covered empt
 
 ## Working and next step
 
-Run pnpm dev for local preview and pnpm asset:surface to regenerate original geometry/materials and measured asset datums. Build state is in memory; reload intentionally starts empty. One coherent local checkpoint follows a1ae63a; obtain its hash with git log -1. No remote was added, no push/PR/deployment/publication was performed.
+Run pnpm dev for local preview and pnpm asset:surface to regenerate original geometry/materials and measured asset datums. Build state is in memory; reload intentionally starts empty. Application checkpoint ca862ff follows a1ae63a. At that checkpoint, no remote, push, PR, deployment or publication had occurred. The subsequent private GitHub preservation task retains this application checkpoint and existing history; inspect git status, log and remote for the actual publication state.
 
 Highest-value next phase: verify MS-01 measurements and founder fan positions, then refine the case and exact hardware proxies around those verified datums. Do not start automatically. See ROADMAP.md.

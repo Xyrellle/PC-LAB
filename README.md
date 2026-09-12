@@ -1,6 +1,8 @@
 # PC LAB
 
-A local, client-side 3D desktop computer explorer. React 19, TypeScript, Vite 7, Three.js, React Three Fiber and Drei. The full visual pass loads ten original GLBs across all thirteen hardware entities, with detailed circuitry, cooling, mounting structures and cables. Each component retains its procedural loading/error fallback. Specifications are illustrative.
+A client-side 3D desktop computer explorer and case-first modular PC builder, built with React 19, TypeScript, Vite 7, Three.js, React Three Fiber and Drei. The first MS-01-style case supports an empty build, the My Current PC preset, component installation/removal and fan mount selection. Original GLBs and surface maps provide detailed hardware, with procedural loading/error fallbacks. Models and unverified dimensions are illustrative.
+
+**Status: PAUSED — in development.** The latest application checkpoint is `ca862ff`; subsequent publication preparation changes documentation only. Further development requires a new direction from the Founder.
 
 ## Run
 
@@ -13,7 +15,7 @@ pnpm dev
 
 Open the local address printed by Vite (normally `http://127.0.0.1:5173`). No credentials or environment variables. The application uses system fonts and makes no runtime requests to external services.
 
-On this Windows Codex machine, pnpm is bundled but not on PATH. From the project folder, use `./scripts/pc-lab.ps1 dev` (or `install`, `validate`, `preview`). This wrapper uses an existing pnpm when available, otherwise the bundled runtime, without installing anything globally.
+On Windows, `./scripts/pc-lab.ps1 dev` (or `install`, `validate`, `preview`) uses an existing pnpm when available, otherwise a Codex bundled runtime if installed, without installing anything globally.
 
 ```sh
 pnpm typecheck
@@ -27,6 +29,8 @@ pnpm preview
 
 ## Explore
 
+- Start with the empty case or load My Current PC. Add parts at available compatible mounts; removal frees occupancy and removes attached descendants. Unconfirmed fan sizes/positions remain explicitly unresolved.
+- Build state is held in memory; refreshing starts empty. Mount checks do not certify real-world dimensional, electrical or BIOS compatibility.
 - Drag to orbit; scroll/pinch to zoom; right-drag to pan.
 - Select hardware in the scene or the component list. The same stable ID drives the highlight, information panel, and smooth camera focus.
 - Drag the explosion slider, or focus it and use arrow keys/Home/End. Assemble and Explode move between endpoints.
@@ -38,11 +42,11 @@ pnpm preview
 
 ```text
 src/app/                 application state and responsive workspace
-src/components/ui/       component list and inspector
+src/components/ui/       builder sidebar, mount chooser and inspector
 src/components/three/    viewport, selection wrappers, procedural geometry, GLB loader
-src/data/                catalog and build-preset shape
+src/data/                cases, components, mounts, presets and asset datums
 src/hooks/               reduced-motion preference
-src/lib/                 transform interpolation and input bounds
+src/lib/                 installation/occupancy logic and transform resolution
 src/types/               PC-domain types
 public/models/           original independent GLB assets
 public/textures/         future texture assets
@@ -51,7 +55,7 @@ docs/                    durable state, roadmap, asset and performance contracts
 
 Read [PROJECT_STATE](docs/PROJECT_STATE.md) first when resuming, then inspect Git status/history and the actual source. Read [ASSET_GUIDE](docs/ASSET_GUIDE.md) before adding models and [PERFORMANCE](docs/PERFORMANCE.md) before increasing scene complexity.
 
-This checkpoint is local only. No remote repository, deployment, backend, compatibility validation, account system, or commercial models are included.
+See [BUILD_ARCHITECTURE](docs/BUILD_ARCHITECTURE.md) for parent-owned mounts, occupancy/compatibility checks and assembled/exploded transforms. GitHub publication is authorized for private repository preservation only. No deployment, backend, account system or imported commercial models are included.
 
 ## Regenerate the original GPU
 
